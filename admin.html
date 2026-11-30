@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manage the RAN Studios photography portfolio." />
+  <title>Site manager — RAN Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+    <a class="admin-back" href="index.html">← View website</a>
+  </header>
+  <main class="admin-main">
+    <p class="section-kicker">RAN Studios / Site manager</p>
+    <h1 class="admin-title">Manage your<br /><em>photographs.</em></h1>
+    <p class="admin-intro">Update the hero image and selected service gallery stories. Changes save in this browser and appear on the Our Services page.</p>
+
+    <section class="admin-panel" aria-labelledby="hero-title">
+      <div class="admin-section-heading"><div><p class="section-kicker">01 / First impression</p><h2 id="hero-title">Hero photograph</h2></div></div>
+      <div class="hero-manager">
+        <img id="hero-preview" src="Assets/Portriat/IMG_0054.jpg" alt="Current hero photograph preview" />
+        <label class="upload-button" for="hero-upload">Choose a new hero photo</label>
+        <input id="hero-upload" type="file" accept="image/*" hidden />
+      </div>
+    </section>
+
+    <section class="admin-panel" aria-labelledby="portfolio-title">
+      <div class="admin-section-heading"><div><p class="section-kicker">02 / Our Services</p><h2 id="portfolio-title">Service gallery images</h2></div><span class="admin-count" id="project-count"></span></div>
+      <div class="project-list" id="project-list"></div>
+      <form id="project-form" class="project-form">
+        <p class="section-kicker" id="form-heading">Add a service gallery image</p>
+        <div class="form-grid">
+          <label for="story-title">Story title<input id="story-title" name="title" required maxlength="48" placeholder="e.g. A new chapter" /></label>
+          <label for="story-category">Category<input id="story-category" name="category" required maxlength="60" placeholder="Portrait / Editorial" /></label>
+          <label for="story-place">Location or note<input id="story-place" name="place" maxlength="60" placeholder="Accra, 2026" /></label>
+          <label for="story-image">Photo<input id="story-image" name="image" type="file" accept="image/*" /></label>
+        </div>
+        <div class="form-actions"><button class="save-button" type="submit">Save story</button><button class="cancel-button" id="cancel-edit" type="button" hidden>Cancel edit</button><span id="admin-status" role="status"></span></div>
+      </form>
+    </section>
+    <p class="storage-note">Uploads are resized for the browser and saved on this device. For a static site, changes stay in the browser where you made them.</p>
+  </main>
+  <script src="content.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

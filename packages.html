@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse wedding and portrait photography packages from RAN Studios." />
+    <title>Photography Packages — RAN Studios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a class="active" href="packages.html" aria-current="page">Packages</a>
+        <a href="about.html">About</a>
+        <a href="journal.html">Journal</a>
+      </nav>
+      <a class="nav-book" href="booking.html">Book a session <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="page-banner" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> Thoughtful options for every story</p>
+        <h1 id="page-title">Our <em>Packages.</em></h1>
+        <p>Explore the details, find the right fit, and make the experience your own.</p>
+      </section>
+      <section class="services package-catalogue" id="packages" aria-labelledby="packages-heading">
+        <div class="section-heading package-heading">
+          <div><p class="section-kicker">01 — Photography packages</p><h2 id="packages-heading">Made for your moment</h2></div>
+          <button class="compare-trigger" id="open-compare" type="button">Compare packages <span>↗</span></button>
+        </div>
+        <div class="package-tabs" role="tablist" aria-label="Package categories">
+          <button id="tab-wedding" type="button" role="tab" aria-selected="true" aria-controls="package-grid" data-category="wedding">Wedding photography</button>
+          <button id="tab-portrait" type="button" role="tab" aria-selected="false" aria-controls="package-grid" data-category="portrait">Portrait & photoshoot</button>
+        </div>
+        <div class="package-grid" id="package-grid" role="tabpanel" aria-labelledby="tab-wedding"></div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <p>Photography with feeling.</p>
+      <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
+      <a class="admin-link" href="admin.html">Manage site</a>
+      <small>© 2026 RAN Studios</small>
+    </footer>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

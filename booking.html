@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Request a photography session with RAN Studios." />
+    <title>Book a Session — RAN Studios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="journal.html">Journal</a>
+      </nav>
+      <a class="nav-book active" href="booking.html" aria-current="page">Book a session <span aria-hidden="true">↗</span></a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+    <main>
+      <section class="page-banner booking-banner" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> Start a conversation</p>
+        <h1 id="page-title">Let’s make<br /><em>something memorable.</em></h1>
+      </section>
+      <section class="booking" id="booking" aria-labelledby="booking-heading">
+        <div class="booking-intro">
+          <p class="section-kicker">Tell us about your plans</p>
+          <h2 id="booking-heading">Have a story in mind?</h2>
+          <p>Choose a service, share a few details, and request a date. We’ll confirm availability and details with you personally.</p>
+          <p class="booking-note">Your selected date is a request only; it is not reserved until RAN Studios confirms.</p>
+          <a class="booking-email" href="mailto:hello@ranstudios.com">hello@ranstudios.com ↗</a>
+        </div>
+        <form class="booking-form" id="booking-form" data-whatsapp-url="https://wa.me/233240610844?text=">
+          <div class="booking-fields">
+            <label for="booking-service">
+              Service
+              <select id="booking-service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="portrait">Portrait photography</option>
+                <option value="fashion">Fashion & editorial</option>
+                <option value="wedding">Wedding photography</option>
+                <option value="event">Event photography</option>
+              </select>
+            </label>
+            <label for="booking-package">
+              Package
+              <select id="booking-package" name="package" required disabled>
+                <option value="">Select a service first</option>
+              </select>
+            </label>
+            <label class="event-type-field" id="event-type-field" for="event-type" hidden>
+              What kind of event?
+              <input id="event-type" name="eventType" type="text" placeholder="e.g. birthday, graduation, corporate dinner" />
+            </label>
+            <label for="booking-name">
+              Your name
+              <input id="booking-name" name="name" type="text" autocomplete="name" required />
+            </label>
+            <label for="booking-email">
+              Email address
+              <input id="booking-email" name="email" type="email" autocomplete="email" required />
+            </label>
+            <label for="booking-phone">
+              Phone number
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required />
+            </label>
+            <label for="booking-location">
+              Event location
+              <input id="booking-location" name="location" type="text" autocomplete="street-address" required />
+            </label>
+            <label class="booking-message" for="booking-message">
+              Tell us about your plans
+              <textarea id="booking-message" name="message" rows="3" placeholder="Location, guest count, ideas, or anything else we should know"></textarea>
+            </label>
+          </div>
+          <div class="calendar">
+            <div class="calendar-heading">
+              <h3 id="calendar-month" aria-live="polite"></h3>
+              <div><button type="button" id="calendar-prev" aria-label="Previous month">←</button><button type="button" id="calendar-next" aria-label="Next month">→</button></div>
+            </div>
+            <div class="calendar-grid calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="calendar-grid" id="calendar-days" role="group" aria-label="Choose a requested date"></div>
+            <p class="selected-date" id="selected-date">Choose a date to request.</p>
+            <label class="time-field" for="booking-time">
+              Preferred start time
+              <select id="booking-time" name="time" required>
+                <option value="">Select a time</option>
+                <option>Morning (9 am–12 pm)</option>
+                <option>Afternoon (12 pm–4 pm)</option>
+                <option>Evening (4 pm–7 pm)</option>
+                <option>Flexible / event schedule</option>
+              </select>
+            </label>
+          </div>
+          <button class="button button-dark booking-submit" type="submit">Preview my booking <span>↗</span></button>
+          <div class="booking-result" id="booking-result" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <p>Photography with feeling.</p>
+      <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
+      <a class="admin-link" href="admin.html">Manage site</a>
+      <small>© 2026 RAN Studios</small>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
