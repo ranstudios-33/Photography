@@ -110,11 +110,9 @@
       </section>
 
       <section class="admin-panel" aria-labelledby="extras-management-title">
-        <div class="admin-section-heading"><div><p class="section-kicker">08 / Booking extras</p><h2 id="extras-management-title">Optional add-ons</h2></div></div>
-        <div class="addon-grid">
-          <div><h3>Wedding add-ons</h3><div class="admin-content-list" id="wedding-addons-editor"></div><button class="add-item-button" type="button" data-add-addon="wedding">Add wedding add-on</button></div>
-          <div><h3>Portrait add-ons</h3><div class="admin-content-list" id="portrait-addons-editor"></div><button class="add-item-button" type="button" data-add-addon="portrait">Add portrait add-on</button></div>
-        </div>
+        <div class="admin-section-heading"><div><p class="section-kicker">08 / Booking extras</p><h2 id="extras-management-title">Optional add-ons</h2></div><button class="add-item-button" type="button" data-add-addon>Add add-on service</button></div>
+        <p class="admin-intro">Leave an add-on price blank when it requires a custom quotation.</p>
+        <div class="admin-content-list" id="addons-editor"></div>
         <div class="booking-options-grid" id="service-booking-options"></div>
       </section>
 
@@ -205,7 +203,7 @@
         <span id="content-status" role="status" aria-live="polite"></span>
       </div>
     </form>
-    <p class="storage-note">This static website saves changes in this browser only. To transfer or back up your edits, download a content backup. Visitors using other devices will not see these changes unless the site is connected to a shared backend.</p>
+    <p class="storage-note">This static website saves changes in this browser only. To transfer or back up your edits, download a content backup. Visitors using other devices will not see these changes unless the site is connected to a shared backend. Booking requests are handed off through WhatsApp and are not stored in a shared admin inbox.</p>
   </main>
   <script src="package-data.js"></script>
   <script src="content.js"></script>

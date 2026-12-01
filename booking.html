@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Request a photography session with RAN Studios." />
+    <meta name="description" content="Request a photography or videography package with RAN Studios." />
     <title>Book a Session — RAN Studios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +30,7 @@
           <h2 id="booking-heading" data-content="bookingPage.heading">Have a story in mind?</h2>
           <p data-content="bookingPage.intro">Choose a service, share a few details, and request a date. We’ll confirm availability and details with you personally.</p>
           <p class="booking-note" data-content="bookingPage.note">Your selected date is a request only; it is not reserved until RAN Studios confirms.</p>
+          <p class="booking-policy-link">A 60% deposit is required to reserve a confirmed date. <a href="packages.html#pricing-terms-heading">Read booking terms ↗</a></p>
           <a class="booking-email" href="mailto:hello@ranstudios.com">hello@ranstudios.com ↗</a>
         </div>
         <form class="booking-form" id="booking-form" data-whatsapp-url="https://wa.me/233240610844?text=">
@@ -38,10 +39,13 @@
               <span data-content="bookingPage.serviceLabel">Service</span>
               <select id="booking-service" name="service" required>
                 <option value="">Select a service</option>
+                <option value="traditional-engagement">Traditional Engagement</option>
+                <option value="white-wedding">White Wedding</option>
+                <option value="two-day-wedding">Two-Day Wedding</option>
+                <option value="events">Events &amp; Celebrations</option>
+                <option value="corporate">Corporate Services</option>
                 <option value="portrait">Portrait photography</option>
                 <option value="fashion">Fashion & editorial</option>
-                <option value="wedding">Wedding photography</option>
-                <option value="event">Event photography</option>
               </select>
             </label>
             <label for="booking-package">
@@ -75,7 +79,23 @@
               <textarea id="booking-message" name="message" rows="3" placeholder="Location, guest count, ideas, or anything else we should know"></textarea>
             </label>
           </div>
-          <div class="calendar">
+          <fieldset class="booking-addons" id="booking-addons" hidden>
+            <legend>Optional add-ons</legend>
+            <p>Choose any extras for this request. Custom-quoted items will be priced by the studio.</p>
+            <div class="booking-addon-list" id="booking-addon-list"></div>
+          </fieldset>
+          <section class="booking-estimate-panel" id="booking-estimate-panel" aria-live="polite" hidden>
+            <h3>Estimated investment</h3>
+            <dl>
+              <div><dt>Package</dt><dd id="estimate-package-price">—</dd></div>
+              <div><dt>Priced add-ons</dt><dd id="estimate-addon-price">—</dd></div>
+              <div class="booking-estimate-total"><dt>Estimated total</dt><dd id="estimate-total">—</dd></div>
+              <div><dt>Estimated 60% deposit</dt><dd id="estimate-deposit">—</dd></div>
+            </dl>
+            <p id="estimate-custom-note"></p>
+            <p>This is an estimate, not a confirmed booking or payment request.</p>
+          </section>
+          <div class="calendar" id="single-date-picker">
             <div class="calendar-heading">
               <h3 id="calendar-month" aria-live="polite"></h3>
               <div><button type="button" id="calendar-prev" aria-label="Previous month">←</button><button type="button" id="calendar-next" aria-label="Next month">→</button></div>
@@ -83,17 +103,29 @@
             <div class="calendar-grid calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
             <div class="calendar-grid" id="calendar-days" role="group" aria-label="Choose a requested date"></div>
             <p class="selected-date" id="selected-date" data-content="bookingPage.datePlaceholder">Choose a date to request.</p>
-            <label class="time-field" for="booking-time">
-              <span data-content="bookingPage.timeLabel">Preferred start time</span>
-              <select id="booking-time" name="time" required>
-                <option value="">Select a time</option>
-                <option>Morning (9 am–12 pm)</option>
-                <option>Afternoon (12 pm–4 pm)</option>
-                <option>Evening (4 pm–7 pm)</option>
-                <option>Flexible / event schedule</option>
-              </select>
-            </label>
           </div>
+          <fieldset class="two-day-date-fields" id="two-day-date-fields" hidden>
+            <legend>Choose both wedding dates</legend>
+            <p>These are two separate event dates. Each date has its own production, transport, crew, and equipment allocation.</p>
+            <div>
+              <label for="engagement-date">Traditional engagement date
+                <input id="engagement-date" name="engagementDate" type="date" />
+              </label>
+              <label for="white-wedding-date">White wedding date
+                <input id="white-wedding-date" name="whiteWeddingDate" type="date" />
+              </label>
+            </div>
+          </fieldset>
+          <label class="time-field" for="booking-time">
+            <span data-content="bookingPage.timeLabel">Preferred start time</span>
+            <select id="booking-time" name="time" required>
+              <option value="">Select a time</option>
+              <option>Morning (9 am–12 pm)</option>
+              <option>Afternoon (12 pm–4 pm)</option>
+              <option>Evening (4 pm–7 pm)</option>
+              <option>Flexible / event schedule</option>
+            </select>
+          </label>
           <button class="button button-dark booking-submit" type="submit"><span data-content="bookingPage.submit">Preview my booking</span> <span>↗</span></button>
           <div class="booking-result" id="booking-result" role="status" aria-live="polite"></div>
         </form>

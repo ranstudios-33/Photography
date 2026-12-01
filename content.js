@@ -8,6 +8,9 @@
       const savedValue = saved && Object.prototype.hasOwnProperty.call(saved, key) ? saved[key] : undefined;
       if (Array.isArray(baseValue)) {
         result[key] = Array.isArray(savedValue) ? savedValue : clone(baseValue);
+      } else if (key === "bookingOptions") {
+        const savedOptions = savedValue && typeof savedValue === "object" && !Array.isArray(savedValue) ? savedValue : {};
+        result[key] = { ...clone(baseValue), ...savedOptions };
       } else if (baseValue && typeof baseValue === "object") {
         result[key] = mergeKnown(baseValue, savedValue);
       } else {
@@ -24,8 +27,10 @@
       return "#";
     }
   };
-  const packageDefaults = window.RanPackageDefaults || { packages: [], addons: { wedding: [], portrait: [] }, bookingOptions: {} };
+  const packageDefaults = window.RanPackageDefaults || { categories: [], packages: [], addons: [], bookingOptions: {} };
   const defaults = {
+    pricingVersion: 2,
+    packageImageVersion: 2,
     site: {
       brand: "RAN Studios",
       tagline: "Photography with feeling.",
@@ -58,7 +63,7 @@
       eyebrow: "Photography for the moments that matter",
       titleFirst: "Our",
       titleSecond: "Services.",
-      description: "Portraits, fashion stories, weddings, and events — photographed with feeling and care.",
+      description: "Photography and films for engagements, weddings, portraits, events, and brands — made with feeling and care.",
       noticeEnabled: true,
       notice: "We’re putting the finishing touches on this page. In the meantime, explore our packages or book a session.",
       sectionTitle: "Find your kind of story",
@@ -71,7 +76,7 @@
       eyebrow: "Thoughtful options for every story",
       titleFirst: "Our",
       titleSecond: "Packages.",
-      description: "Explore the details, find the right fit, and make the experience your own.",
+      description: "Explore photography and film packages for engagements, weddings, events, corporate work, and portraits.",
       sectionTitle: "Made for your moment"
     },
     bookingPage: {
@@ -80,7 +85,7 @@
       titleSecond: "something memorable.",
       heading: "Have a story in mind?",
       intro: "Choose a service, share a few details, and request a date. We’ll confirm availability and details with you personally.",
-      note: "Your selected date is a request only; it is not reserved until RAN Studios confirms.",
+      note: "Your selected date is a request only; it is not reserved until RAN Studios confirms availability and receives the required deposit.",
       datePlaceholder: "Choose a date to request.",
       submit: "Preview my booking",
       timePlaceholder: "Select a time",
@@ -88,7 +93,7 @@
       servicePlaceholder: "Select a service",
       packagePlaceholder: "Select a package",
       packageServicePlaceholder: "Select a service first",
-      previewIntro: "Please check your details. This is a request only; your date is not confirmed until RAN Studios confirms availability.",
+      previewIntro: "Please check your details. This is a request only; your date is not confirmed until RAN Studios confirms availability and receives the required deposit.",
       screenshotNote: "Take a screenshot of this preview, then attach it in WhatsApp before sending your request.",
       whatsappButton: "Continue to WhatsApp",
       whatsappDisabled: "WhatsApp link coming soon",
@@ -116,6 +121,7 @@
       { title: "In her element", category: "Portrait / Editorial", place: "Portrait session", image: "IMG_0064.jpg", alt: "Portrait seated on a sofa" },
       { title: "Her moment", category: "Portrait / Milestone", place: "Portrait session", image: "IMG_0075.jpg", alt: "Close-up portrait in ceremonial dress" }
     ],
+    packageCategories: clone(packageDefaults.categories),
     packages: clone(packageDefaults.packages),
     addons: clone(packageDefaults.addons),
     bookingOptions: clone(packageDefaults.bookingOptions),
@@ -177,18 +183,103 @@
     });
     return data;
   };
+  const migratePricingCopy = data => {
+    const previousPackageDescription = "Explore the details, find the right fit, and make the experience your own.";
+    const updatedPackageDescription = "Explore photography and film packages for engagements, weddings, events, corporate work, and portraits.";
+    if (data.packagePage.description === previousPackageDescription) data.packagePage.description = updatedPackageDescription;
+    const previousBookingNote = "Your selected date is a request only; it is not reserved until RAN Studios confirms.";
+    const updatedBookingNote = "Your selected date is a request only; it is not reserved until RAN Studios confirms availability and receives the required deposit.";
+    if (data.bookingPage.note === previousBookingNote) data.bookingPage.note = updatedBookingNote;
+    return data;
+  };
+  const migratePricing = (data, saved) => {
+    if (Number(saved?.pricingVersion) >= 2 && Array.isArray(saved.addons)) return data;
+    const savedPackages = Array.isArray(saved?.packages) ? saved.packages : [];
+    const savedPortraitPackages = savedPackages.filter(item => item.category === "portrait");
+    const retainedPortraitPackages = savedPortraitPackages.length
+      ? savedPortraitPackages
+      : packageDefaults.packages.filter(item => item.category === "portrait");
+    const customPackages = savedPackages.filter(item => !["wedding", "portrait"].includes(item.category));
+    data.packages = [
+      ...packageDefaults.packages.filter(item => item.category !== "portrait"),
+      ...customPackages,
+      ...retainedPortraitPackages
+    ];
+    data.packageCategories = clone(packageDefaults.categories);
+    data.addons = clone(packageDefaults.addons);
+    data.bookingOptions = Object.fromEntries(
+      Object.entries(data.bookingOptions).filter(([id]) => !["wedding", "event"].includes(id))
+    );
+    data.pricingVersion = 2;
+    return data;
+  };
+  const legacyPackageImages = {
+    "engagement-basic": "IMG_0432.jpg",
+    "engagement-standard": "IMG_7205.jpg",
+    "engagement-premium": "IMG_0854.jpg",
+    "white-wedding-basic": "IMG_7205.jpg",
+    "white-wedding-standard": "IMG_0432.jpg",
+    "white-wedding-premium": "D51A9825.jpg",
+    "two-day-wedding-standard": "IMG_0854.jpg",
+    "two-day-wedding-premium": "D51A9825.jpg",
+    "events-basic": "IMG_0054.jpg",
+    "events-standard": "IMG_7205.jpg",
+    "events-premium": "IMG_0432.jpg",
+    "corporate-basic": "IMG_0064.jpg",
+    "corporate-standard": "IMG_0075.jpg",
+    "corporate-premium": "D51A9825.jpg",
+    mini: "IMG_0054.jpg",
+    "classic-portrait": "IMG_0064.jpg",
+    "signature-portrait": "IMG_0071.jpg",
+    "luxury-editorial": "IMG_0075.jpg"
+  };
+  const packageImagesVersionOne = {
+    "engagement-basic": "media/traditional-portrait.jpg",
+    "engagement-standard": "media/traditional-groom.jpg",
+    "engagement-premium": "media/bride-prep.jpg",
+    "white-wedding-basic": "media/bride-portrait.jpg",
+    "white-wedding-standard": "media/wedding-couple.jpg",
+    "white-wedding-premium": "media/bridal-party.jpg",
+    "two-day-wedding-standard": "media/traditional-groom.jpg",
+    "two-day-wedding-premium": "media/wedding-couple.jpg",
+    "events-basic": "media/bridal-party.jpg",
+    "events-standard": "media/bride-prep.jpg",
+    "events-premium": "media/wedding-couple.jpg",
+    "corporate-basic": "media/formal-portrait.jpg",
+    "corporate-standard": "IMG_0075.jpg",
+    "corporate-premium": "media/formal-portrait.jpg",
+    mini: "media/portrait-duo.jpg",
+    "classic-portrait": "media/editorial-portrait.jpg",
+    "signature-portrait": "media/formal-portrait.jpg",
+    "luxury-editorial": "media/traditional-portrait.jpg"
+  };
+  const migratePackageImages = (data, saved) => {
+    const version = Number(saved?.packageImageVersion) || 0;
+    if (version >= 2) return data;
+    const previousImages = version >= 1 ? packageImagesVersionOne : legacyPackageImages;
+    const updatedImages = new Map(packageDefaults.packages.map(item => [item.id, item.image]));
+    data.packages = data.packages.map(item => {
+      const updatedImage = updatedImages.get(item.id);
+      return item.image === previousImages[item.id] && updatedImage
+        ? { ...item, image: updatedImage }
+        : item;
+    });
+    data.packageImageVersion = 2;
+    return data;
+  };
+  const normalize = saved => migratePricingCopy(migrateNoticeCopy(migrateImages(migratePackageImages(migratePricing(mergeKnown(defaults, saved), saved), saved))));
   const read = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return clone(defaults);
-      return migrateNoticeCopy(migrateImages(mergeKnown(defaults, saved)));
+      return normalize(saved);
     } catch (error) {
       console.error("Saved site content could not be read; showing the defaults.", error);
       return clone(defaults);
     }
   };
   const write = value => localStorage.setItem(KEY, JSON.stringify(value));
-  window.RanContent = { key: KEY, defaults, read, write, clone };
+  window.RanContent = { key: KEY, defaults, read, write, clone, normalize };
 
   const getPath = (object, path) => path.split(".").reduce((value, key) => value?.[key], object);
   const renderNotice = (selector, enabled, message) => {
@@ -205,9 +296,14 @@
     const copy = notice.querySelector(".coming-soon-copy");
     if (copy) copy.textContent = message;
   };
-  const serviceHref = id => id === "portrait" || id === "wedding"
-    ? `packages.html?category=${encodeURIComponent(id)}`
-    : `booking.html?service=${encodeURIComponent(id)}`;
+  const serviceHref = id => {
+    const aliases = { wedding: "white-wedding", event: "events" };
+    const category = dataCategoryId(id) || aliases[id];
+    return category
+      ? `packages.html?category=${encodeURIComponent(category)}`
+      : `booking.html?service=${encodeURIComponent(id)}`;
+  };
+  const dataCategoryId = id => packageDefaults.categories.some(category => category.id === id) ? id : "";
   const renderServices = services => {
     const grid = document.querySelector("#service-list");
     if (!grid) return;
@@ -341,8 +437,13 @@
       if (serviceSelect) {
         const selected = serviceSelect.value;
         serviceSelect.replaceChildren(new Option(data.bookingPage.servicePlaceholder, ""));
-        data.services.forEach(service => serviceSelect.add(new Option(service.title, service.id)));
-        serviceSelect.value = selected;
+        const categoryIds = new Set(data.packageCategories.map(category => category.id));
+        data.packageCategories.forEach(category => serviceSelect.add(new Option(category.label, category.id)));
+        Object.keys(data.bookingOptions).filter(id => !categoryIds.has(id)).forEach(id => {
+          const service = data.services.find(item => item.id === id);
+          serviceSelect.add(new Option(service?.title || "Custom creative commission", id));
+        });
+        serviceSelect.value = [...serviceSelect.options].some(option => option.value === selected) ? selected : "";
       }
       const timeSelect = bookingForm.querySelector("#booking-time");
       if (timeSelect) {

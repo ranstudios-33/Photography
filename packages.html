@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Browse wedding and portrait photography packages from RAN Studios." />
+    <meta name="description" content="Explore RAN Studios photography and videography packages for engagements, weddings, events, corporate work, and portraits." />
     <title>Photography Packages — RAN Studios</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,14 +32,25 @@
       </section>
       <section class="services package-catalogue" id="packages" aria-labelledby="packages-heading">
         <div class="section-heading package-heading">
-          <div><p class="section-kicker">01 — Photography packages</p><h2 id="packages-heading" data-content="packagePage.sectionTitle">Made for your moment</h2></div>
+          <div><p class="section-kicker">01 — Photography &amp; film packages</p><h2 id="packages-heading" data-content="packagePage.sectionTitle">Made for your moment</h2></div>
           <button class="compare-trigger" id="open-compare" type="button">Compare packages <span>↗</span></button>
         </div>
-        <div class="package-tabs" role="tablist" aria-label="Package categories">
-          <button id="tab-wedding" type="button" role="tab" aria-selected="true" aria-controls="package-grid" data-category="wedding">Wedding photography</button>
-          <button id="tab-portrait" type="button" role="tab" aria-selected="false" aria-controls="package-grid" data-category="portrait">Portrait & photoshoot</button>
+        <div class="package-tabs" id="package-tabs" role="tablist" aria-label="Package categories"></div>
+        <p class="package-category-description" id="package-category-description"></p>
+        <div class="package-grid" id="package-grid" role="tabpanel"></div>
+      </section>
+      <section class="pricing-terms" aria-labelledby="pricing-terms-heading">
+        <div class="pricing-terms-heading">
+          <p class="section-kicker">02 — Before you book</p>
+          <h2 id="pricing-terms-heading">Clear terms.<br /><em>Thoughtful planning.</em></h2>
         </div>
-        <div class="package-grid" id="package-grid" role="tabpanel" aria-labelledby="tab-wedding"></div>
+        <div class="pricing-terms-grid">
+          <article><h3>Payment</h3><p>A 60% deposit is required to reserve a date. The remaining 40% is due under the agreed payment terms, no later than the event date.</p></article>
+          <article><h3>Travel &amp; extra coverage</h3><p>Transportation within Accra is included. Assignments outside Accra may require additional transport and accommodation charges. Extra shooting hours and event days are priced separately.</p></article>
+          <article><h3>Drone coverage</h3><p>Drone use depends on location restrictions, weather, and any required permissions.</p></article>
+          <article><h3>Delivery</h3><p>Standard delivery is 7–14 business days. Multi-day and premium productions take 14–21 business days.</p></article>
+          <article class="pricing-terms-confirmation"><h3>Availability &amp; confirmation</h3><p>Submitting a request does not confirm or reserve a booking. Dates are confirmed by RAN Studios subject to availability and receipt of the required deposit.</p></article>
+        </div>
       </section>
     </main>
     <footer>

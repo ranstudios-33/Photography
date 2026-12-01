@@ -74,6 +74,61 @@ document.addEventListener("keydown", event => {
   }
 });
 
+const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+if (heroSlides.length > 1) {
+  const slideshowToggle = document.querySelector(".hero-slideshow-toggle");
+  const currentSlideLabel = document.querySelector("[data-hero-current]");
+  const totalSlidesLabel = document.querySelector("[data-hero-total]");
+  const progress = document.querySelector(".hero-progress i");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeSlide = heroSlides.findIndex(slide => slide.classList.contains("is-active"));
+  let paused = reducedMotion;
+  let slideshowInterval = null;
+  if (activeSlide < 0) activeSlide = 0;
+
+  const updateSlideshowStatus = () => {
+    const label = paused ? "Play slideshow" : "Pause slideshow";
+    slideshowToggle.setAttribute("aria-label", label);
+    slideshowToggle.setAttribute("title", label);
+    slideshowToggle.setAttribute("aria-pressed", String(paused));
+    slideshowToggle.textContent = paused ? "▶" : "Ⅱ";
+  };
+  const updateSlideshowPosition = () => {
+    currentSlideLabel.textContent = String(activeSlide + 1).padStart(2, "0");
+    totalSlidesLabel.textContent = String(heroSlides.length).padStart(2, "0");
+    progress.style.width = `${((activeSlide + 1) / heroSlides.length) * 100}%`;
+  };
+  const advanceSlideshow = () => {
+    heroSlides[activeSlide].classList.remove("is-active");
+    activeSlide = (activeSlide + 1) % heroSlides.length;
+    heroSlides[activeSlide].classList.add("is-active");
+    updateSlideshowPosition();
+  };
+  const stopSlideshow = () => {
+    window.clearInterval(slideshowInterval);
+    slideshowInterval = null;
+  };
+  const startSlideshow = () => {
+    if (!paused && slideshowInterval === null) {
+      slideshowInterval = window.setInterval(advanceSlideshow, 6500);
+    }
+  };
+
+  updateSlideshowPosition();
+  updateSlideshowStatus();
+  startSlideshow();
+  slideshowToggle.addEventListener("click", () => {
+    paused = !paused;
+    if (paused) stopSlideshow();
+    else startSlideshow();
+    updateSlideshowStatus();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopSlideshow();
+    else startSlideshow();
+  });
+}
+
 document.querySelectorAll(".package-choose").forEach(button => {
   button.addEventListener("click", () => {
     const bookingUrl = new URL("booking.html", window.location.href);
@@ -86,106 +141,13 @@ document.querySelectorAll(".package-choose").forEach(button => {
 const packageCatalogue = document.querySelector("#package-grid");
 
 if (packageCatalogue) {
-  const imageSets = [
-    "IMG_0054.jpg",
-    "IMG_0064.jpg",
-    "IMG_0071.jpg",
-    "IMG_0075.jpg"
-  ];
-  const weddingImages = [
-    "IMG_0432.jpg",
-    "IMG_7205.jpg",
-    "IMG_0854.jpg",
-    "D51A9825.jpg"
-  ];
-
-  const legacyWeddingAddons = [
-    ["Additional hour", 400],
-    ["Additional premium retouched photo", 50],
-    ["10 additional edited photos", 150],
-    ["A3 framed portrait", 350],
-    ["16 × 20 framed portrait", 500],
-    ["20 × 24 framed portrait", 700],
-    ["24 × 30 framed portrait", 1000],
-    ["Premium photo album", 800],
-    ["Same-day sneak peek", 300],
-    ["Rush editing", 500],
-    ["Drone photography", 800],
-    ["Second photographer", 1000]
-  ];
-  const legacyPortraitAddons = [
-    ["Additional outfit", 100],
-    ["Additional location", 200],
-    ["Additional premium retouched photo", 50],
-    ["Rush editing", 500],
-    ["16 × 20 framed portrait", 500]
-  ];
-
-  const legacyPackages = [
-    {
-      id: "essential", category: "wedding", name: "Essential", level: "Essential", price: 3500,
-      image: weddingImages[0], description: "For couples who want their key wedding moments beautifully documented.",
-      highlights: ["Up to 6 hours coverage", "1 professional photographer", "250+ edited photographs", "15 premium retouched photographs"],
-      coverage: "Up to 6 hours", photographers: "1 photographer", edited: "250+", retouched: "15", albums: "—", frames: "—",
-      inclusions: ["Wedding day photography coverage — up to 6 hours", "1 professional photographer", "250+ professionally edited photographs", "15 premium retouched images", "Couple portraits", "Family and group photographs", "Digital delivery via online gallery", "Complimentary pre-wedding consultation"]
-    },
-    {
-      id: "classic-wedding", category: "wedding", name: "Classic", level: "Popular", price: 5500,
-      image: weddingImages[1], popular: true, description: "A complete wedding photography experience from preparation to celebration.",
-      highlights: ["Up to 10 hours coverage", "2 photography team members", "Pre-wedding photoshoot", "Premium photo album"],
-      coverage: "Up to 10 hours", photographers: "Lead + assistant", edited: "400+", retouched: "25", albums: "A4 premium", frames: "1 × 16 × 20",
-      inclusions: ["Wedding day photography coverage — up to 10 hours", "1 lead photographer + 1 assistant photographer", "Bride and groom preparation coverage", "Ceremony and reception coverage", "400+ professionally edited photographs", "25 premium retouched images", "Pre-wedding photoshoot", "A4 premium photo album", "1 framed wedding portrait — 16 × 20 inches", "Digital delivery via online gallery", "Complimentary consultation and photography timeline"]
-    },
-    {
-      id: "signature-wedding", category: "wedding", name: "Signature", level: "Premium", price: 8500,
-      image: weddingImages[2], description: "Designed for couples who want their entire wedding story captured with exceptional detail.",
-      highlights: ["Up to 12 hours coverage", "2 professional photographers", "40 premium retouched images", "Premium album and framed portraits"],
-      coverage: "Up to 12 hours", photographers: "2 photographers", edited: "600+", retouched: "40", albums: "Premium A4", frames: "2 × 16 × 20, 1 × 20 × 24",
-      inclusions: ["Full wedding day photography coverage — up to 12 hours", "2 professional photographers", "Bride and groom preparation coverage", "Engagement ceremony coverage, where applicable", "Wedding ceremony and reception", "600+ professionally edited photographs", "40 premium retouched images", "Pre-wedding photoshoot", "Premium A4 photo album", "2 framed portraits — 16 × 20 inches", "1 framed portrait — 20 × 24 inches", "Couple's private online gallery", "USB delivery", "Complimentary wedding photography consultation", "Priority editing and delivery"]
-    },
-    {
-      id: "luxury-wedding", category: "wedding", name: "Luxury", level: "Luxury", price: 12500,
-      image: weddingImages[3], description: "A premium, full-service photography experience for a wedding that deserves no compromise.",
-      highlights: ["2 lead photographers", "Dedicated photography assistant", "Full-day coverage", "Premium album and multiple framed portraits"],
-      coverage: "Full day", photographers: "2 leads + assistant", edited: "800+", retouched: "60", albums: "Premium custom", frames: "2 × 20 × 24, 1 × 24 × 30",
-      inclusions: ["Full-day wedding photography coverage", "2 lead photographers", "Dedicated photography assistant", "Bride and groom preparation", "Engagement ceremony", "Wedding ceremony and reception", "800+ professionally edited photographs", "60 premium retouched images", "Pre-wedding photoshoot", "Premium custom photo album", "2 framed portraits — 20 × 24 inches", "1 framed portrait — 24 × 30 inches", "USB with final photographs", "Private online gallery", "Same-day sneak peek of selected photographs", "Priority editing and delivery", "Dedicated photography planning consultation"]
-    },
-    {
-      id: "mini", category: "portrait", name: "Mini", level: "Essential", price: 350,
-      image: imageSets[0], description: "Simple, beautiful portraits without a lengthy session.",
-      highlights: ["30-minute session", "1 outfit", "5 edited photos"],
-      coverage: "30 minutes", photographers: "1 photographer", edited: "5", retouched: "2", albums: "—", frames: "—",
-      inclusions: ["30-minute session", "1 outfit", "Studio or outdoor location", "5 professionally edited photographs", "2 premium retouched images", "Digital delivery"]
-    },
-    {
-      id: "classic-portrait", category: "portrait", name: "Classic", level: "Popular", price: 550,
-      image: imageSets[1], description: "Perfect for birthdays, graduation, personal portraits and lifestyle photography.",
-      highlights: ["1-hour session", "Up to 2 outfit changes", "10 edited photographs"],
-      coverage: "1 hour", photographers: "1 photographer", edited: "10", retouched: "5", albums: "—", frames: "—",
-      inclusions: ["1-hour photoshoot", "Up to 2 outfit changes", "Studio or outdoor session", "10 professionally edited photographs", "5 premium retouched photographs", "Complimentary posing guidance", "Digital delivery"]
-    },
-    {
-      id: "signature-portrait", category: "portrait", name: "Signature", level: "Premium", price: 900,
-      image: imageSets[2], description: "For clients who want a variety of looks and premium-quality portraits.",
-      highlights: ["1 hour 30 minutes", "Up to 3 outfits", "15 edited photographs"],
-      coverage: "1 hour 30 minutes", photographers: "1 photographer", edited: "15", retouched: "8", albums: "—", frames: "1 × 8 × 10",
-      inclusions: ["1 hour 30 minutes session", "Up to 3 outfit changes", "Studio or outdoor location", "15 professionally edited photographs", "8 premium retouched images", "Creative lighting setup", "Posing and styling guidance", "1 complimentary 8 × 10-inch print", "Digital delivery"]
-    },
-    {
-      id: "luxury-editorial", category: "portrait", name: "Luxury Editorial", level: "Luxury", price: 1500,
-      image: imageSets[3], description: "A premium creative photoshoot for personal branding, fashion, milestones or portfolio development.",
-      highlights: ["2-hour session", "Up to 4 outfits", "25 edited photographs", "1 framed portrait"],
-      coverage: "2 hours", photographers: "1 photographer", edited: "25", retouched: "12", albums: "—", frames: "1 × 16 × 20",
-      inclusions: ["2-hour photoshoot", "Up to 4 outfit changes", "Studio and/or outdoor locations", "25 professionally edited photographs", "12 premium retouched images", "Creative concept planning", "Professional posing direction", "Multiple lighting setups", "1 complimentary 16 × 20-inch framed portrait", "Private digital gallery", "Priority editing"]
-    }
-  ];
-
   const contentData = window.RanContent.read();
-  const packages = contentData.packages.length ? contentData.packages : legacyPackages;
-  const weddingAddons = contentData.addons.wedding || legacyWeddingAddons;
-  const portraitAddons = contentData.addons.portrait || legacyPortraitAddons;
+  const categories = contentData.packageCategories;
+  const packages = contentData.packages;
+  const addons = contentData.addons;
+  const categoryById = new Map(categories.map(category => [category.id, category]));
   const requestedCategory = new URLSearchParams(window.location.search).get("category");
-  let activeCategory = requestedCategory === "portrait" ? "portrait" : "wedding";
+  let activeCategory = categoryById.has(requestedCategory) ? requestedCategory : categories[0]?.id;
   let lastFocused = null;
 
   const formatPrice = price => `GH₵ ${price.toLocaleString("en-US")}`;
@@ -193,17 +155,35 @@ if (packageCatalogue) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 
+  const renderTabs = () => {
+    const tabs = document.querySelector("#package-tabs");
+    tabs.replaceChildren();
+    categories.forEach((category, index) => {
+      const tab = document.createElement("button");
+      tab.id = `tab-${category.id}`;
+      tab.type = "button";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(category.id === activeCategory));
+      tab.setAttribute("aria-controls", "package-grid");
+      tab.dataset.category = category.id;
+      tab.textContent = category.label;
+      tabs.append(tab);
+      if (index === 0) packageCatalogue.setAttribute("aria-labelledby", tab.id);
+    });
+  };
+
   const renderCards = category => {
     activeCategory = category;
     packageCatalogue.replaceChildren();
+    document.querySelector("#package-category-description").textContent = categoryById.get(category)?.description || "";
     packages.filter(item => item.category === category && item.enabled !== false).forEach(item => {
       const card = document.createElement("article");
-      card.className = `package-card${item.popular ? " featured" : ""}`;
+      card.className = `package-card${item.popular ? " featured" : ""}${item.level === "Premium" ? " premium" : ""}`;
       card.innerHTML = `
         ${item.popular ? '<span class="popular-badge">Most popular</span>' : ""}
-        <div class="package-cover skeleton-media"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} photography package" loading="lazy" /><span class="package-level">${escapeHtml(item.level)}</span></div>
+        <div class="package-cover skeleton-media"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} ${escapeHtml(categoryById.get(category)?.label || "photography")} package" loading="lazy" /><span class="package-level">${escapeHtml(item.level)}</span></div>
         <div class="package-body">
-          <p class="package-category">${category === "wedding" ? "Wedding photography" : "Portrait & photoshoot"}</p>
+          <p class="package-category">${escapeHtml(categoryById.get(category)?.label || category)}</p>
           <h3>${escapeHtml(item.name)}</h3>
           <p class="package-price">${formatPrice(item.price)}</p>
           <p class="package-description">${escapeHtml(item.description)}</p>
@@ -225,8 +205,7 @@ if (packageCatalogue) {
     lastFocused = document.activeElement;
     const existing = document.querySelector(".package-modal");
     if (existing) existing.remove();
-    const addons = item.category === "wedding" ? weddingAddons : portraitAddons;
-    const categoryLabel = item.category === "wedding" ? "Wedding photography" : "Portrait & photoshoot";
+    const categoryLabel = categoryById.get(item.category)?.label || item.category;
     const modal = document.createElement("div");
     modal.className = "package-modal";
     modal.setAttribute("role", "dialog");
@@ -236,7 +215,7 @@ if (packageCatalogue) {
       <div class="modal-shell">
         <button class="modal-close" type="button" aria-label="Close package details">×</button>
         <div class="modal-layout">
-          <div class="modal-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} photography" /></div>
+          <div class="modal-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} ${escapeHtml(categoryLabel)} package" /></div>
           <div class="modal-details">
             <p class="package-category">${categoryLabel} · ${escapeHtml(item.level)}</p>
             <h3>${escapeHtml(item.name)}</h3>
@@ -245,11 +224,12 @@ if (packageCatalogue) {
             <ul class="modal-inclusions">${(item.inclusions || []).map(inclusion => `<li>${escapeHtml(inclusion)}</li>`).join("")}</ul>
             <div class="extras-box">
               <h4>Personalize with extras</h4>
-              <div class="extras-list">${addons.map(([name, cost]) => `
-                <label class="extra-option"><input type="checkbox" value="${Number(cost)}" data-extra-name="${escapeHtml(name)}" />${escapeHtml(name)}<strong>+ GH₵ ${Number(cost).toLocaleString("en-US")}</strong></label>`).join("")}</div>
+              <div class="extras-list">${addons.map(addon => `
+                <label class="extra-option"><input type="checkbox" value="${escapeHtml(addon.id)}" data-extra-name="${escapeHtml(addon.name)}" />${escapeHtml(addon.name)}<strong>${addon.price === null ? "Custom quotation" : `+ ${formatPrice(addon.price)}`}</strong></label>`).join("")}</div>
             </div>
             <div class="estimate-row"><span>Booking estimate</span><strong id="package-estimate">${formatPrice(item.price)}</strong></div>
-            <button class="button button-dark modal-book" type="button" data-category="${escapeHtml(item.category)}" data-package="${escapeHtml(item.name)}" data-price="${Number(item.price)}">Make a booking <span>↗</span></button>
+            <p class="modal-estimate-note" id="package-estimate-note"></p>
+            <button class="button button-dark modal-book" type="button" data-category="${escapeHtml(item.category)}" data-package="${escapeHtml(item.id)}">Make a booking <span>↗</span></button>
           </div>
         </div>
       </div>`;
@@ -258,23 +238,27 @@ if (packageCatalogue) {
 
     const estimate = modal.querySelector("#package-estimate");
     const updateEstimate = () => {
-      const extraTotal = [...modal.querySelectorAll(".extra-option input:checked")]
-        .reduce((total, input) => total + Number(input.value), 0);
+      const selectedAddons = [...modal.querySelectorAll(".extra-option input:checked")]
+        .map(input => addons.find(addon => addon.id === input.value))
+        .filter(Boolean);
+      const extraTotal = selectedAddons.reduce((total, addon) => total + (addon.price ?? 0), 0);
       const total = item.price + extraTotal;
       estimate.textContent = formatPrice(total);
-      modal.querySelector(".modal-book").dataset.price = String(total);
+      const customItems = selectedAddons.filter(addon => addon.price === null).map(addon => addon.name);
+      modal.querySelector("#package-estimate-note").textContent = customItems.length
+        ? `${customItems.join(", ")} ${customItems.length === 1 ? "requires a separate quotation and is excluded" : "require separate quotations and are excluded"} from this estimate.`
+        : "";
     };
     modal.querySelectorAll(".extra-option input").forEach(input => input.addEventListener("change", updateEstimate));
     modal.querySelector(".modal-close").addEventListener("click", () => closeModal(modal));
     modal.addEventListener("click", event => { if (event.target === modal) closeModal(modal); });
     modal.querySelector(".modal-book").addEventListener("click", event => {
       const button = event.currentTarget;
-      const selectedExtras = [...modal.querySelectorAll(".extra-option input:checked")].map(input => input.dataset.extraName);
+      const selectedExtras = [...modal.querySelectorAll(".extra-option input:checked")].map(input => input.value);
       const bookingUrl = new URL("booking.html", window.location.href);
       bookingUrl.searchParams.set("service", button.dataset.category);
       bookingUrl.searchParams.set("package", button.dataset.package);
-      bookingUrl.searchParams.set("price", button.dataset.price);
-      if (selectedExtras.length) bookingUrl.searchParams.set("extras", selectedExtras.join(", "));
+      if (selectedExtras.length) bookingUrl.searchParams.set("addons", selectedExtras.join(","));
       window.location.href = bookingUrl.href;
     });
     modal.querySelector(".modal-close").focus();
@@ -293,8 +277,8 @@ if (packageCatalogue) {
       <div class="compare-shell">
         <button class="modal-close" type="button" aria-label="Close comparison">×</button>
         <h3>Compare packages</h3>
-        <div class="compare-picker">${packages.filter(item => item.enabled !== false && ["wedding", "portrait"].includes(item.category)).map(item => `
-          <label><input type="checkbox" value="${escapeHtml(item.id)}" ${item.category === "wedding" && ["essential", "classic-wedding", "signature-wedding"].includes(item.id) ? "checked" : ""} /> ${item.category === "wedding" ? "Wedding" : "Portrait"} · ${escapeHtml(item.name)}</label>`).join("")}</div>
+        <div class="compare-picker">${packages.filter(item => item.enabled !== false && categoryById.has(item.category)).map(item => `
+          <label><input type="checkbox" value="${escapeHtml(item.id)}" ${item.category === activeCategory && item.popular ? "checked" : ""} /> ${escapeHtml(categoryById.get(item.category).label)} · ${escapeHtml(item.name)}</label>`).join("")}</div>
         <div class="compare-results"></div>
       </div>`;
     document.body.append(modal);
@@ -311,7 +295,7 @@ if (packageCatalogue) {
       ];
       const results = modal.querySelector(".compare-results");
       results.innerHTML = selected.length
-        ? `<table class="compare-table"><thead><tr><th>Feature</th>${selected.map(item => `<th>${item.category === "wedding" ? "Wedding" : "Portrait"} · ${escapeHtml(item.name)}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><td>${label}</td>${selected.map(item => `<td>${escapeHtml(key === "price" ? formatPrice(item.price) : item[key])}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+        ? `<table class="compare-table"><thead><tr><th>Feature</th>${selected.map(item => `<th>${escapeHtml(categoryById.get(item.category)?.label || item.category)} · ${escapeHtml(item.name)}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><td>${label}</td>${selected.map(item => `<td>${escapeHtml(key === "price" ? formatPrice(item.price) : item[key])}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         : "<p>Select at least one package to compare.</p>";
     };
     modal.querySelectorAll(".compare-picker input").forEach(input => input.addEventListener("change", () => {
@@ -330,13 +314,13 @@ if (packageCatalogue) {
     if (!button) return;
     openPackageModal(packages.find(item => item.id === button.dataset.packageId));
   });
-  document.querySelectorAll(".package-tabs button").forEach(tab => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".package-tabs button").forEach(other => other.setAttribute("aria-selected", "false"));
-      tab.setAttribute("aria-selected", "true");
-      packageCatalogue.setAttribute("aria-labelledby", tab.id);
-      renderCards(tab.dataset.category);
-    });
+  document.querySelector("#package-tabs").addEventListener("click", event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab) return;
+    document.querySelectorAll("#package-tabs [role='tab']").forEach(other => other.setAttribute("aria-selected", "false"));
+    tab.setAttribute("aria-selected", "true");
+    packageCatalogue.setAttribute("aria-labelledby", tab.id);
+    renderCards(tab.dataset.category);
   });
   document.querySelector("#open-compare")?.addEventListener("click", openComparison);
   document.addEventListener("keydown", event => {
@@ -344,13 +328,9 @@ if (packageCatalogue) {
       document.querySelectorAll(".package-modal, .compare-modal").forEach(modal => { if (!modal.hidden) closeModal(modal); });
     }
   });
-  const initialTab = document.querySelector(`.package-tabs button[data-category="${activeCategory}"]`);
-  if (initialTab) {
-    document.querySelectorAll(".package-tabs button").forEach(tab => {
-      tab.setAttribute("aria-selected", String(tab === initialTab));
-    });
-    packageCatalogue.setAttribute("aria-labelledby", initialTab.id);
-  }
+  renderTabs();
+  const initialTab = document.querySelector(`#package-tabs [data-category="${activeCategory}"]`);
+  if (initialTab) packageCatalogue.setAttribute("aria-labelledby", initialTab.id);
   renderCards(activeCategory);
 }
 
@@ -367,15 +347,84 @@ const bookingResult = document.querySelector("#booking-result");
 if (bookingForm && serviceSelect && packageSelect && calendarDays) {
   const currentContent = window.RanContent.read();
   const bookingCopy = currentContent.bookingPage;
-  const packageOptions = {
-    ...currentContent.bookingOptions,
-    portrait: currentContent.packages.filter(item => item.category === "portrait" && item.enabled !== false).map(item => item.name),
-    wedding: currentContent.packages.filter(item => item.category === "wedding" && item.enabled !== false).map(item => item.name)
-  };
+  const categories = currentContent.packageCategories;
+  const categoryIds = new Set(categories.map(category => category.id));
+  const packageOptions = Object.fromEntries(categories.map(category => [
+    category.id,
+    currentContent.packages.filter(item => item.category === category.id && item.enabled !== false)
+  ]));
+  Object.entries(currentContent.bookingOptions).forEach(([service, options]) => {
+    if (!categoryIds.has(service)) {
+      packageOptions[service] = options.map(name => ({ id: name, name, price: null, category: service }));
+    }
+  });
+  const addonOptions = currentContent.addons;
+  const singleDatePicker = document.querySelector("#single-date-picker");
+  const twoDayDateFields = document.querySelector("#two-day-date-fields");
+  const engagementDateInput = document.querySelector("#engagement-date");
+  const whiteWeddingDateInput = document.querySelector("#white-wedding-date");
+  const addonsSection = document.querySelector("#booking-addons");
+  const addonList = document.querySelector("#booking-addon-list");
+  const estimatePanel = document.querySelector("#booking-estimate-panel");
+  const selectedPackagePrice = document.querySelector("#estimate-package-price");
+  const selectedAddonPrice = document.querySelector("#estimate-addon-price");
+  const estimatedTotal = document.querySelector("#estimate-total");
+  const estimatedDeposit = document.querySelector("#estimate-deposit");
+  const customEstimateNote = document.querySelector("#estimate-custom-note");
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   let visibleMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   let selectedDate = null;
+  let preselectedAddonIds = new Set();
+  const formatPrice = amount => `GH₵ ${amount.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  const selectedPackage = () => (packageOptions[serviceSelect.value] || [])
+    .find(item => item.id === packageSelect.value);
+  const selectedAddons = () => [...addonList.querySelectorAll("input:checked")]
+    .map(input => addonOptions.find(addon => addon.id === input.value))
+    .filter(Boolean);
+
+  const updateEstimate = () => {
+    const packageItem = selectedPackage();
+    if (!packageItem) {
+      estimatePanel.hidden = true;
+      addonsSection.hidden = true;
+      return;
+    }
+    const chosenAddons = selectedAddons();
+    const addonTotal = chosenAddons.reduce((total, addon) => total + (addon.price ?? 0), 0);
+    const basePrice = Number.isFinite(packageItem.price) ? packageItem.price : null;
+    const total = basePrice === null ? null : basePrice + addonTotal;
+    const customItems = chosenAddons.filter(addon => addon.price === null).map(addon => addon.name);
+    estimatePanel.hidden = false;
+    addonsSection.hidden = false;
+    selectedPackagePrice.textContent = basePrice === null ? "Custom quotation" : formatPrice(basePrice);
+    selectedAddonPrice.textContent = formatPrice(addonTotal);
+    estimatedTotal.textContent = total === null ? `${formatPrice(addonTotal)} add-ons; package quoted separately` : formatPrice(total);
+    estimatedDeposit.textContent = total === null ? "Calculated after quotation" : formatPrice(total * 0.6);
+    customEstimateNote.textContent = customItems.length
+      ? `${customItems.join(", ")} ${customItems.length === 1 ? "requires a separate quotation and is excluded" : "require separate quotations and are excluded"} from the displayed total and deposit estimate.`
+      : "";
+  };
+
+  const renderAddons = () => {
+    addonList.replaceChildren();
+    addonOptions.forEach(addon => {
+      const label = document.createElement("label");
+      label.className = "booking-addon-option";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.name = "addons";
+      checkbox.value = addon.id;
+      checkbox.checked = preselectedAddonIds.has(addon.id);
+      checkbox.addEventListener("change", updateEstimate);
+      const name = document.createElement("span");
+      name.textContent = addon.name;
+      const price = document.createElement("strong");
+      price.textContent = addon.price === null ? "Custom quotation" : `+ ${formatPrice(addon.price)}`;
+      label.append(checkbox, name, price);
+      addonList.append(label);
+    });
+  };
 
   const dateKey = date => [
     date.getFullYear(),
@@ -425,43 +474,82 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
       year === today.getFullYear() && month === today.getMonth();
   };
 
-  const updatePackages = () => {
-    const options = packageOptions[serviceSelect.value] || [];
-    packageSelect.replaceChildren(new Option(options.length ? bookingCopy.packagePlaceholder : bookingCopy.packageServicePlaceholder, ""));
-    options.forEach(name => packageSelect.add(new Option(name, name)));
-    packageSelect.disabled = options.length === 0;
-    const isEvent = serviceSelect.value === "event";
-    eventTypeField.hidden = !isEvent;
-    eventTypeInput.required = isEvent;
-    bookingResult.replaceChildren();
+  const updateDateFields = () => {
+    const packageItem = selectedPackage();
+    const isTwoDay = packageItem?.category === "two-day-wedding";
+    singleDatePicker.hidden = isTwoDay;
+    twoDayDateFields.hidden = !isTwoDay;
+    engagementDateInput.required = isTwoDay;
+    whiteWeddingDateInput.required = isTwoDay;
+    const needsEventType = ["events", "corporate"].includes(serviceSelect.value);
+    eventTypeField.hidden = !needsEventType;
+    eventTypeInput.required = needsEventType;
+    renderAddons();
+    updateEstimate();
   };
 
-  const requestedService = new URLSearchParams(window.location.search).get("service");
-  const requestedPackage = new URLSearchParams(window.location.search).get("package");
-  const requestedPrice = new URLSearchParams(window.location.search).get("price");
-  const requestedExtras = new URLSearchParams(window.location.search).get("extras");
-  if (requestedService && packageOptions[requestedService]) {
-    serviceSelect.value = requestedService;
-    updatePackages();
-    if (requestedPackage && packageOptions[requestedService].includes(requestedPackage)) {
-      packageSelect.value = requestedPackage;
-    }
-  }
-  if (requestedPrice) {
-    const estimate = document.createElement("p");
-    estimate.className = "booking-estimate";
-    estimate.textContent = `Selected package estimate: GH₵ ${Number(requestedPrice).toLocaleString("en-US")}`;
-    bookingForm.prepend(estimate);
-  }
-  if (requestedExtras) {
-    const extrasField = document.createElement("textarea");
-    extrasField.hidden = true;
-    extrasField.name = "extras";
-    extrasField.value = requestedExtras;
-    bookingForm.append(extrasField);
-  }
+  const clearRequestedDates = () => {
+    selectedDate = null;
+    selectedDateText.textContent = bookingCopy.datePlaceholder;
+    engagementDateInput.value = "";
+    whiteWeddingDateInput.value = "";
+    renderCalendar();
+  };
 
-  serviceSelect.addEventListener("change", updatePackages);
+  const updatePackages = selectedId => {
+    const options = packageOptions[serviceSelect.value] || [];
+    packageSelect.replaceChildren(new Option(options.length ? bookingCopy.packagePlaceholder : bookingCopy.packageServicePlaceholder, ""));
+    options.forEach(item => {
+      const label = Number.isFinite(item.price)
+        ? `${item.name} — ${formatPrice(item.price)}`
+        : item.name;
+      packageSelect.add(new Option(label, item.id));
+    });
+    packageSelect.disabled = options.length === 0;
+    if (selectedId && options.some(item => item.id === selectedId)) packageSelect.value = selectedId;
+    bookingResult.replaceChildren();
+    updateDateFields();
+  };
+
+  const requestedParams = new URLSearchParams(window.location.search);
+  const requestedService = requestedParams.get("service");
+  const serviceAliases = { wedding: "white-wedding", event: "events" };
+  const normalizedService = serviceAliases[requestedService] || requestedService;
+  const requestedPackage = requestedParams.get("package");
+  const requestedAddonIds = requestedParams.get("addons");
+  const legacyExtras = requestedParams.get("extras");
+  if (legacyExtras) {
+    legacyExtras.split(",").map(value => value.trim()).forEach(name => {
+      const addon = addonOptions.find(item => item.name === name);
+      if (addon) preselectedAddonIds.add(addon.id);
+    });
+  }
+  if (requestedAddonIds) {
+    requestedAddonIds.split(",").forEach(id => {
+      if (addonOptions.some(addon => addon.id === id)) preselectedAddonIds.add(id);
+    });
+  }
+  if (normalizedService && packageOptions[normalizedService]) {
+    serviceSelect.value = normalizedService;
+    const options = packageOptions[normalizedService];
+    const requested = options.find(item => item.id === requestedPackage || item.name === requestedPackage);
+    updatePackages(requested?.id);
+  } else {
+    updatePackages();
+  }
+  const todayKey = dateKey(today);
+  engagementDateInput.min = todayKey;
+  whiteWeddingDateInput.min = todayKey;
+
+  serviceSelect.addEventListener("change", () => {
+    clearRequestedDates();
+    updatePackages();
+  });
+  packageSelect.addEventListener("change", () => {
+    clearRequestedDates();
+    updateDateFields();
+  });
+  whiteWeddingDateInput.addEventListener("input", () => whiteWeddingDateInput.setCustomValidity(""));
   document.querySelector("#calendar-prev").addEventListener("click", () => {
     visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
     renderCalendar();
@@ -472,7 +560,18 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
   });
   bookingForm.addEventListener("submit", event => {
     event.preventDefault();
-    if (!selectedDate) {
+    const packageItem = selectedPackage();
+    if (!packageItem) {
+      packageSelect.focus();
+      return;
+    }
+    const isTwoDay = packageItem.category === "two-day-wedding";
+    if (isTwoDay && engagementDateInput.value === whiteWeddingDateInput.value) {
+      whiteWeddingDateInput.setCustomValidity("Choose a separate date for the white wedding.");
+      whiteWeddingDateInput.reportValidity();
+      return;
+    }
+    if (!isTwoDay && !selectedDate) {
       selectedDateText.textContent = "Please choose a date for your request.";
       calendarDays.querySelector("button:not(:disabled)")?.focus();
       return;
@@ -481,48 +580,87 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
     const data = new FormData(bookingForm);
     const serviceName = serviceSelect.options[serviceSelect.selectedIndex].text;
     const packageName = packageSelect.options[packageSelect.selectedIndex].text;
-    const dateLabel = selectedDate.toLocaleDateString(undefined, { dateStyle: "long" });
-    const extras = String(data.get("extras") || "").trim();
-    const price = Number(requestedPrice);
+    const chosenAddons = selectedAddons();
+    const addonTotal = chosenAddons.reduce((total, addon) => total + (addon.price ?? 0), 0);
+    const basePrice = Number.isFinite(packageItem.price) ? packageItem.price : null;
+    const total = basePrice === null ? null : basePrice + addonTotal;
+    const customAddons = chosenAddons.filter(addon => addon.price === null).map(addon => addon.name);
+    const formatDateInput = value => new Date(`${value}T12:00:00`).toLocaleDateString(undefined, { dateStyle: "long" });
+    const requestedDates = isTwoDay
+      ? [
+          ["Traditional engagement date", formatDateInput(engagementDateInput.value)],
+          ["White wedding date", formatDateInput(whiteWeddingDateInput.value)]
+        ]
+      : [["Requested date", selectedDate.toLocaleDateString(undefined, { dateStyle: "long" })]];
     const details = [
       ["Name", data.get("name")],
       ["Email", data.get("email")],
       ["Phone", data.get("phone")],
       ["Service", serviceName],
-      ["Package", packageName],
-      ...(serviceSelect.value === "event" ? [["Event type", data.get("eventType")]] : []),
-      ["Requested date", dateLabel],
+      ["Package", packageItem.name || packageName],
+      ...(["events", "corporate"].includes(serviceSelect.value) ? [["Event type", data.get("eventType")]] : []),
+      ...requestedDates,
       ["Preferred time", data.get("time")],
       ["Event location", data.get("location")],
-      ...(extras ? [["Selected extras", extras]] : []),
-      ...(Number.isFinite(price) && requestedPrice ? [["Package estimate", `GH₵ ${price.toLocaleString("en-US")}`]] : []),
+      ["Selected add-ons", chosenAddons.length ? chosenAddons.map(addon => addon.name).join(", ") : "None"],
+      ["Package price", basePrice === null ? "Custom quotation" : formatPrice(basePrice)],
+      ["Priced add-ons", formatPrice(addonTotal)],
+      ["Estimated total", total === null ? "Package price quoted separately" : formatPrice(total)],
+      ["Estimated 60% deposit", total === null ? "Calculated after quotation" : formatPrice(total * 0.6)],
+      ...(customAddons.length ? [["Custom-quoted add-ons", customAddons.join(", ")]] : []),
+      ...(customAddons.length ? [["Estimate note", "Custom-quoted add-ons are excluded from the displayed total and deposit estimate."]] : []),
       ["Additional details", data.get("message") || "Not provided"]
     ].map(([label, value]) => [label, String(value || "Not provided")]);
     const message = [
       "Booking request — RAN Studios",
       ...details.map(([label, value]) => `${label}: ${value}`),
       "",
-      "This is a booking request, not a confirmed reservation."
+      "This request is not a confirmed reservation. Dates are confirmed subject to availability and the required deposit."
     ].join("\n");
 
     bookingResult.replaceChildren();
+    const previousFocus = document.activeElement;
+    const previousBodyOverflow = document.body.style.overflow;
+    const overlay = document.createElement("div");
+    overlay.className = "booking-preview-overlay";
     const preview = document.createElement("section");
     preview.className = "booking-confirmation";
+    preview.setAttribute("role", "dialog");
+    preview.setAttribute("aria-modal", "true");
     preview.setAttribute("aria-labelledby", "booking-preview-heading");
+    preview.setAttribute("aria-describedby", "booking-preview-introduction");
+
+    const topbar = document.createElement("div");
+    topbar.className = "booking-preview-topbar";
+    const kicker = document.createElement("p");
+    kicker.className = "booking-preview-kicker";
+    kicker.textContent = "RAN STUDIOS / BOOKING REQUEST";
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "booking-preview-close";
+    closeButton.setAttribute("aria-label", "Close booking preview");
+    closeButton.textContent = "×";
+    topbar.append(kicker, closeButton);
+
     const heading = document.createElement("h3");
+    heading.className = "booking-preview-heading";
     heading.id = "booking-preview-heading";
     heading.tabIndex = -1;
-    heading.textContent = "Your booking preview";
+    heading.textContent = "Review your session";
     const introduction = document.createElement("p");
+    introduction.id = "booking-preview-introduction";
     introduction.textContent = bookingCopy.previewIntro;
     const list = document.createElement("dl");
     list.className = "booking-preview-list";
     details.forEach(([label, value]) => {
+      const item = document.createElement("div");
+      item.className = "booking-preview-item";
       const term = document.createElement("dt");
       term.textContent = label;
       const description = document.createElement("dd");
       description.textContent = value;
-      list.append(term, description);
+      item.append(term, description);
+      list.append(item);
     });
     const screenshotNote = document.createElement("p");
     screenshotNote.className = "booking-screenshot-note";
@@ -557,9 +695,41 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
       }
     }
 
-    preview.append(heading, introduction, list, screenshotNote, whatsappButton, whatsappNote);
-    bookingResult.append(preview);
-    heading.focus();
+    const actions = document.createElement("div");
+    actions.className = "booking-preview-actions";
+    actions.append(screenshotNote, whatsappButton);
+    preview.append(topbar, heading, introduction, list, actions, whatsappNote);
+    overlay.append(preview);
+    document.body.append(overlay);
+    document.body.style.overflow = "hidden";
+
+    const closePreview = () => {
+      overlay.remove();
+      document.body.style.overflow = previousBodyOverflow;
+      previousFocus?.focus();
+    };
+    closeButton.addEventListener("click", closePreview);
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay) closePreview();
+    });
+    preview.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closePreview();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...preview.querySelectorAll("button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (focusable.length === 1 || (event.shiftKey && document.activeElement === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    closeButton.focus();
   });
 
   renderCalendar();

@@ -136,7 +136,7 @@
       data.services.push({ id: `service-${Date.now()}`, category: "New service", title: "New service", description: "", image: "IMG_0054.jpg", alt: "", linkLabel: "Learn more" });
     } else if (path === "packages") {
       data.packages.push({
-        id: `custom-${Date.now()}`, category: "portrait", name: "New package", level: "Custom", price: 0,
+        id: `custom-${Date.now()}`, category: data.packageCategories[0]?.id || "portrait", name: "New package", level: "Custom", price: 0,
         image: "IMG_0054.jpg", description: "", highlights: [], inclusions: [],
         coverage: "—", photographers: "—", edited: "—", retouched: "—", albums: "—", frames: "—"
       });
@@ -211,8 +211,8 @@
       category.dataset.field = "category";
       category.dataset.collection = "packages";
       category.dataset.index = String(index);
-      [["wedding", "Wedding"], ["portrait", "Portrait"]].forEach(([value, name]) => {
-        const option = new Option(name, value);
+      data.packageCategories.forEach(packageCategory => {
+        const option = new Option(packageCategory.label, packageCategory.id);
         category.add(option);
       });
       category.value = item.category;
@@ -239,29 +239,30 @@
       container.append(card);
     });
   };
-  const renderAddonsEditor = (category, containerId) => {
-    const container = document.querySelector(containerId);
+  const renderAddonsEditor = () => {
+    const container = document.querySelector("#addons-editor");
     container.replaceChildren();
-    data.addons[category].forEach(([name, price], index) => {
+    data.addons.forEach((addon, index) => {
       const row = element("div", "addon-row");
       const nameInput = element("input");
-      nameInput.value = name;
-      nameInput.dataset.addonCategory = category;
+      nameInput.value = addon.name;
+      nameInput.dataset.addonId = addon.id;
       nameInput.dataset.addonIndex = String(index);
       nameInput.dataset.addonField = "name";
-      nameInput.setAttribute("aria-label", `${category} add-on name`);
+      nameInput.setAttribute("aria-label", "Add-on name");
       const priceInput = element("input");
       priceInput.type = "number";
       priceInput.min = "0";
-      priceInput.value = String(price);
-      priceInput.dataset.addonCategory = category;
+      priceInput.value = addon.price === null ? "" : String(addon.price);
+      priceInput.placeholder = "Custom quote";
+      priceInput.dataset.addonId = addon.id;
       priceInput.dataset.addonIndex = String(index);
       priceInput.dataset.addonField = "price";
-      priceInput.setAttribute("aria-label", `${category} add-on price`);
+      priceInput.setAttribute("aria-label", "Add-on price in Ghana cedis; blank means custom quotation");
       const remove = element("button", "remove-item-button", "Remove");
       remove.type = "button";
       remove.addEventListener("click", () => {
-        data.addons[category].splice(index, 1);
+        data.addons.splice(index, 1);
         renderContentEditors();
       });
       row.append(nameInput, priceInput, remove);
@@ -311,8 +312,7 @@
     });
     renderServicesEditor();
     renderPackagesEditor();
-    renderAddonsEditor("wedding", "#wedding-addons-editor");
-    renderAddonsEditor("portrait", "#portrait-addons-editor");
+    renderAddonsEditor();
     renderJournalEditor();
     renderBookingOptions();
     const aboutPreview = document.querySelector("#about-image-preview");
@@ -342,11 +342,10 @@
       return;
     }
     if (control.matches("[data-addon-field]")) {
-      const addon = data.addons[control.dataset.addonCategory]?.[Number(control.dataset.addonIndex)];
+      const addon = data.addons[Number(control.dataset.addonIndex)];
       if (!addon) return;
-      addon[control.dataset.addonField === "name" ? 0 : 1] = control.dataset.addonField === "name"
-        ? control.value.trim()
-        : Number(control.value);
+      if (control.dataset.addonField === "name") addon.name = control.value.trim();
+      else addon.price = control.value.trim() ? Number(control.value) : null;
       return;
     }
     if (control.matches("[data-booking-options]")) {
@@ -418,7 +417,7 @@
     if (addButton) addArrayItem(addButton.dataset.add);
     const addonButton = event.target.closest("[data-add-addon]");
     if (addonButton) {
-      data.addons[addonButton.dataset.addAddon].push(["New add-on", 0]);
+      data.addons.push({ id: `custom-addon-${Date.now()}`, name: "New add-on", price: 0 });
       renderContentEditors();
     }
   });
@@ -447,11 +446,10 @@
         else item[key] = control.value.trim();
       });
       contentForm.querySelectorAll("[data-addon-field]").forEach(control => {
-        const addon = data.addons[control.dataset.addonCategory]?.[Number(control.dataset.addonIndex)];
+        const addon = data.addons[Number(control.dataset.addonIndex)];
         if (!addon) return;
-        addon[control.dataset.addonField === "name" ? 0 : 1] = control.dataset.addonField === "name"
-          ? control.value.trim()
-          : Number(control.value);
+        if (control.dataset.addonField === "name") addon.name = control.value.trim();
+        else addon.price = control.value.trim() ? Number(control.value) : null;
       });
       contentForm.querySelectorAll("[data-booking-options]").forEach(control => {
         const service = data.services[Number(control.dataset.serviceIndex)];
@@ -473,11 +471,15 @@
       if (data.packages.some(item => !item.name.trim() || !Number.isFinite(item.price) || item.price < 0)) {
         throw new Error("Every package needs a name and a valid non-negative price.");
       }
-      if (data.packages.some(item => !["wedding", "portrait"].includes(item.category))) {
-        throw new Error("Packages must use the Wedding or Portrait category.");
+      const categoryIds = new Set(data.packageCategories.map(category => category.id));
+      if (data.packages.some(item => !categoryIds.has(item.category))) {
+        throw new Error("Every package must use a supported package category.");
       }
-      if (Object.values(data.addons).some(items => items.some(([name, price]) => !name.trim() || !Number.isFinite(price) || price < 0))) {
-        throw new Error("Every add-on needs a name and a valid non-negative price.");
+      const addonIds = data.addons.map(addon => addon.id);
+      if (new Set(addonIds).size !== addonIds.length
+        || data.addons.some(addon => !addon.id.trim() || !addon.name.trim()
+          || (addon.price !== null && (!Number.isFinite(addon.price) || addon.price < 0)))) {
+        throw new Error("Every add-on needs a unique identifier, a name, and a valid price or blank custom quote.");
       }
       data.journal.articles.forEach(article => {
         const url = new URL(article.link || "booking.html", window.location.href);
@@ -516,12 +518,11 @@
     try {
       const imported = JSON.parse(await file.text());
       if (!imported || !Array.isArray(imported.services) || !Array.isArray(imported.packages)
-        || !Array.isArray(imported.projects) || !Array.isArray(imported.addons?.wedding)
-        || !Array.isArray(imported.addons?.portrait) || !Array.isArray(imported.journal?.articles)
+        || !Array.isArray(imported.projects) || !Array.isArray(imported.journal?.articles)
         || !imported.site || !imported.about || !imported.home || !imported.bookingOptions) {
         throw new Error("That file does not look like a RAN Studios content backup.");
       }
-      data = { ...content.clone(content.defaults), ...imported };
+      data = content.normalize(imported);
       pendingUploads.clear();
       if (save("Content backup imported.")) renderContentEditors();
     } catch (error) {
