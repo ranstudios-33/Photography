@@ -12,21 +12,21 @@
   </head>
   <body>
     <header class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a><a href="services.html">Services</a><a href="packages.html">Packages</a><a href="about.html">About</a><a class="active" href="journal.html" aria-current="page">Journal</a>
+        <a href="index.html"><span data-content="navigation.home">Home</span></a><a href="services.html"><span data-content="navigation.services">Services</span></a><a href="packages.html"><span data-content="navigation.packages">Packages</span></a><a href="about.html"><span data-content="navigation.about">About</span></a><a class="active" href="journal.html" aria-current="page"><span data-content="navigation.journal">Journal</span></a>
       </nav>
-      <a class="nav-book" href="booking.html">Book a session <span aria-hidden="true">↗</span></a>
+      <a class="nav-book" href="booking.html"><span data-content="navigation.booking">Book a session</span> <span aria-hidden="true">↗</span></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
     <main>
       <section class="page-banner" aria-labelledby="page-title">
-        <p class="eyebrow"><span></span> Notes, ideas, and inspiration</p>
-        <h1 id="page-title">Notes from<br /><em>the field.</em></h1>
+        <p class="eyebrow"><span></span> <span data-content="journal.eyebrow">Notes, ideas, and inspiration</span></p>
+        <h1 id="page-title"><span data-content="journal.titleFirst">Notes from</span><br /><em data-content="journal.titleSecond">the field.</em></h1>
       </section>
-      <aside class="coming-soon-banner" aria-label="Coming soon notice">
+      <aside class="coming-soon-banner" aria-label="Coming soon notice" data-coming-soon-page="journal">
         <div>
-          <p class="coming-soon-label">Coming soon</p>
+          <p class="coming-soon-label" data-content="site.comingSoonLabel">Coming soon</p>
           <p class="coming-soon-copy">We’re still preparing this page. You can browse packages and request a shoot in the meantime.</p>
         </div>
         <div class="coming-soon-actions">
@@ -36,18 +36,18 @@
       </aside>
       <section class="journal journal-page">
         <div class="section-heading">
-          <div><p class="section-kicker">01 — The journal</p><h2>Stories behind the images</h2></div>
-          <p class="journal-intro">A few thoughts on photography, preparation, and the moments that make a frame feel alive.</p>
+          <div><p class="section-kicker" data-content="journal.sectionKicker">01 — The journal</p><h2 data-content="journal.heading">Stories behind the images</h2></div>
+          <p class="journal-intro" data-content="journal.intro">A few thoughts on photography, preparation, and the moments that make a frame feel alive.</p>
         </div>
-        <div class="journal-grid">
+        <div class="journal-grid" id="journal-grid">
           <article>
-            <img src="Assets/Portriat/IMG_0059.jpg" alt="Portrait in a red suit" />
+            <img src="IMG_0059.jpg" alt="Portrait in a red suit" />
             <p>Field Notes — 6 min read</p>
             <h3>The patience behind a single frame</h3>
             <a href="booking.html" aria-label="Ask about a portrait session">Plan a portrait session ↗</a>
           </article>
           <article>
-            <img src="Assets/Portriat/IMG_0071.jpg" alt="Portrait in a graduation robe" />
+            <img src="IMG_0071.jpg" alt="Portrait in a graduation robe" />
             <p>Process — 4 min read</p>
             <h3>How to prepare for an editorial shoot</h3>
             <a href="services.html" aria-label="Explore photography services">Explore our services ↗</a>
@@ -56,12 +56,13 @@
       </section>
     </main>
     <footer>
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <p>Photography with feeling.</p>
       <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
-      <a class="admin-link" href="admin.html">Manage site</a>
       <small>© 2026 RAN Studios</small>
     </footer>
+    <script src="package-data.js"></script>
+    <script src="content.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

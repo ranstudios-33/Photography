@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Manage the RAN Studios photography portfolio." />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Site manager — RAN Studios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -12,18 +13,18 @@
 </head>
 <body class="admin-body">
   <header class="admin-header">
-    <a class="brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+    <a class="brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
     <a class="admin-back" href="index.html">← View website</a>
   </header>
   <main class="admin-main">
     <p class="section-kicker">RAN Studios / Site manager</p>
     <h1 class="admin-title">Manage your<br /><em>photographs.</em></h1>
-    <p class="admin-intro">Update the hero image and selected service gallery stories. Changes save in this browser and appear on the Our Services page.</p>
+    <p class="admin-intro">Manage the pages, packages, services, images, booking details, and stories visitors see across RAN Studios.</p>
 
     <section class="admin-panel" aria-labelledby="hero-title">
       <div class="admin-section-heading"><div><p class="section-kicker">01 / First impression</p><h2 id="hero-title">Hero photograph</h2></div></div>
       <div class="hero-manager">
-        <img id="hero-preview" src="Assets/Portriat/IMG_0054.jpg" alt="Current hero photograph preview" />
+        <img id="hero-preview" src="IMG_0054.jpg" alt="Current hero photograph preview" />
         <label class="upload-button" for="hero-upload">Choose a new hero photo</label>
         <input id="hero-upload" type="file" accept="image/*" hidden />
       </div>
@@ -43,8 +44,170 @@
         <div class="form-actions"><button class="save-button" type="submit">Save story</button><button class="cancel-button" id="cancel-edit" type="button" hidden>Cancel edit</button><span id="admin-status" role="status"></span></div>
       </form>
     </section>
-    <p class="storage-note">Uploads are resized for the browser and saved on this device. For a static site, changes stay in the browser where you made them.</p>
+    <form id="site-content-form">
+      <section class="admin-panel" aria-labelledby="site-settings-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">03 / Studio details</p><h2 id="site-settings-title">Site-wide settings</h2></div></div>
+        <div class="form-grid">
+          <label>Studio name<input data-path="site.brand" required maxlength="60" /></label>
+          <label>Footer tagline<input data-path="site.tagline" maxlength="120" /></label>
+          <label>Contact email<input data-path="site.email" type="email" required /></label>
+          <label>WhatsApp click-to-chat URL<input data-path="site.whatsapp" type="url" placeholder="https://wa.me/..." /></label>
+          <label>Copyright line<input data-path="site.copyright" maxlength="100" /></label>
+          <label>Default website theme<select data-path="site.defaultTheme"><option value="system">Follow visitor device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+          <label>Coming Soon label<input data-path="site.comingSoonLabel" maxlength="50" /></label>
+          <label>Instagram URL<input data-path="site.instagram" type="url" placeholder="https://instagram.com/..." /></label>
+          <label>Behance URL<input data-path="site.behance" type="url" placeholder="https://behance.net/..." /></label>
+          <label>Vimeo URL<input data-path="site.vimeo" type="url" placeholder="https://vimeo.com/..." /></label>
+        </div>
+        <h3 class="admin-subheading">Navigation labels</h3>
+        <div class="form-grid">
+          <label>Home<input data-path="navigation.home" maxlength="30" /></label>
+          <label>Services<input data-path="navigation.services" maxlength="30" /></label>
+          <label>Packages<input data-path="navigation.packages" maxlength="30" /></label>
+          <label>About<input data-path="navigation.about" maxlength="30" /></label>
+          <label>Journal<input data-path="navigation.journal" maxlength="30" /></label>
+          <label>Booking button<input data-path="navigation.booking" maxlength="40" /></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="home-content-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">04 / Home page</p><h2 id="home-content-title">Homepage copy</h2></div></div>
+        <div class="form-grid">
+          <label>Hero eyebrow<input data-path="home.eyebrow" maxlength="100" /></label>
+          <label>Hero heading — first line<input data-path="home.titleFirst" maxlength="80" /></label>
+          <label>Hero heading — second line<input data-path="home.titleSecond" maxlength="80" /></label>
+          <label class="wide-field">Hero description<textarea data-path="home.copy" rows="3" maxlength="300"></textarea></label>
+          <label>Intro heading — first line<input data-path="home.noteTitle" maxlength="80" /></label>
+          <label>Intro heading — second line<input data-path="home.noteSecond" maxlength="80" /></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="services-content-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">05 / Services page</p><h2 id="services-content-title">Services page copy</h2></div></div>
+        <div class="form-grid">
+          <label>Eyebrow<input data-path="servicePage.eyebrow" maxlength="100" /></label>
+          <label>Page heading — first part<input data-path="servicePage.titleFirst" maxlength="60" /></label>
+          <label>Page heading — emphasized part<input data-path="servicePage.titleSecond" maxlength="60" /></label>
+          <label class="wide-field">Page description<textarea data-path="servicePage.description" rows="2" maxlength="300"></textarea></label>
+          <label class="wide-field">Services introduction<textarea data-path="servicePage.sectionIntro" rows="2" maxlength="300"></textarea></label>
+          <label>Services section heading<input data-path="servicePage.sectionTitle" maxlength="100" /></label>
+          <label>Services section label<input data-path="servicePage.sectionKicker" maxlength="100" /></label>
+          <label>Gallery section heading<input data-path="servicePage.galleryTitle" maxlength="100" /></label>
+          <label>Gallery section label<input data-path="servicePage.galleryKicker" maxlength="100" /></label>
+          <label class="check-field"><input data-path="servicePage.noticeEnabled" type="checkbox" /> Show Coming Soon notice</label>
+          <label class="wide-field">Coming Soon message<textarea data-path="servicePage.notice" rows="2" maxlength="300"></textarea></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="service-cards-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">06 / Services</p><h2 id="service-cards-title">Service cards</h2></div><button class="add-item-button" type="button" data-add="services">Add service</button></div>
+        <div class="admin-content-list" id="services-editor"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="package-management-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">07 / Packages</p><h2 id="package-management-title">Packages and pricing</h2></div><button class="add-item-button" type="button" data-add="packages">Add package</button></div>
+        <div class="admin-content-list" id="packages-editor"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="extras-management-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">08 / Booking extras</p><h2 id="extras-management-title">Optional add-ons</h2></div></div>
+        <div class="addon-grid">
+          <div><h3>Wedding add-ons</h3><div class="admin-content-list" id="wedding-addons-editor"></div><button class="add-item-button" type="button" data-add-addon="wedding">Add wedding add-on</button></div>
+          <div><h3>Portrait add-ons</h3><div class="admin-content-list" id="portrait-addons-editor"></div><button class="add-item-button" type="button" data-add-addon="portrait">Add portrait add-on</button></div>
+        </div>
+        <div class="booking-options-grid" id="service-booking-options"></div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="package-page-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">09 / Package page</p><h2 id="package-page-title">Package page copy</h2></div></div>
+        <div class="form-grid">
+          <label>Eyebrow<input data-path="packagePage.eyebrow" maxlength="100" /></label>
+          <label>Page heading — first part<input data-path="packagePage.titleFirst" maxlength="60" /></label>
+          <label>Page heading — emphasized part<input data-path="packagePage.titleSecond" maxlength="60" /></label>
+          <label class="wide-field">Page description<textarea data-path="packagePage.description" rows="2" maxlength="300"></textarea></label>
+          <label>Package section heading<input data-path="packagePage.sectionTitle" maxlength="100" /></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="booking-page-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">10 / Booking page</p><h2 id="booking-page-title">Booking page copy and form labels</h2></div></div>
+        <div class="form-grid">
+          <label>Eyebrow<input data-path="bookingPage.eyebrow" maxlength="100" /></label>
+          <label>Heading — first line<input data-path="bookingPage.titleFirst" maxlength="80" /></label>
+          <label>Heading — second line<input data-path="bookingPage.titleSecond" maxlength="80" /></label>
+          <label>Form heading<input data-path="bookingPage.heading" maxlength="100" /></label>
+          <label class="wide-field">Introduction<textarea data-path="bookingPage.intro" rows="2" maxlength="300"></textarea></label>
+          <label class="wide-field">Date request note<textarea data-path="bookingPage.note" rows="2" maxlength="300"></textarea></label>
+          <label>Service field label<input data-path="bookingPage.serviceLabel" maxlength="80" /></label>
+          <label>Package field label<input data-path="bookingPage.packageLabel" maxlength="80" /></label>
+          <label>Event type field label<input data-path="bookingPage.eventTypeLabel" maxlength="80" /></label>
+          <label>Name field label<input data-path="bookingPage.nameLabel" maxlength="80" /></label>
+          <label>Email field label<input data-path="bookingPage.emailLabel" maxlength="80" /></label>
+          <label>Phone field label<input data-path="bookingPage.phoneLabel" maxlength="80" /></label>
+          <label>Location field label<input data-path="bookingPage.locationLabel" maxlength="80" /></label>
+          <label>Message field label<input data-path="bookingPage.messageLabel" maxlength="80" /></label>
+          <label>Preferred time field label<input data-path="bookingPage.timeLabel" maxlength="80" /></label>
+          <label>Booking preview button<input data-path="bookingPage.submit" maxlength="80" /></label>
+          <label>Date picker prompt<input data-path="bookingPage.datePlaceholder" maxlength="100" /></label>
+          <label>Available time choices (one per line)<textarea data-path="bookingPage.timeSlots" rows="4"></textarea></label>
+          <label>Time placeholder<input data-path="bookingPage.timePlaceholder" maxlength="80" /></label>
+          <label>Service dropdown prompt<input data-path="bookingPage.servicePlaceholder" maxlength="80" /></label>
+          <label>Package dropdown prompt<input data-path="bookingPage.packagePlaceholder" maxlength="80" /></label>
+          <label>Package prompt before service selection<input data-path="bookingPage.packageServicePlaceholder" maxlength="80" /></label>
+          <label class="wide-field">Booking preview introduction<textarea data-path="bookingPage.previewIntro" rows="2" maxlength="300"></textarea></label>
+          <label class="wide-field">Screenshot instruction<textarea data-path="bookingPage.screenshotNote" rows="2" maxlength="300"></textarea></label>
+          <label>WhatsApp button label<input data-path="bookingPage.whatsappButton" maxlength="80" /></label>
+          <label>WhatsApp unavailable button label<input data-path="bookingPage.whatsappDisabled" maxlength="80" /></label>
+          <label class="wide-field">WhatsApp instruction<textarea data-path="bookingPage.whatsappReadyNote" rows="2" maxlength="300"></textarea></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="about-content-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">11 / About page</p><h2 id="about-content-title">About page content</h2></div></div>
+        <div class="form-grid">
+          <label class="check-field"><input data-path="about.noticeEnabled" type="checkbox" /> Show Coming Soon notice</label>
+          <label class="wide-field">Coming Soon message<textarea data-path="about.notice" rows="2" maxlength="300"></textarea></label>
+          <label>Eyebrow<input data-path="about.eyebrow" maxlength="100" /></label>
+          <label>Section label<input data-path="about.sectionKicker" maxlength="100" /></label>
+          <label>Heading — first line<input data-path="about.titleFirst" maxlength="80" /></label>
+          <label>Heading — second line<input data-path="about.titleSecond" maxlength="80" /></label>
+          <label>Approach heading<input data-path="about.approachTitle" maxlength="120" /></label>
+          <label class="wide-field">Approach copy<textarea data-path="about.approach" rows="3" maxlength="800"></textarea></label>
+          <label>About image<input data-upload-path="about.image" type="file" accept="image/*" /><img class="inline-image-preview" id="about-image-preview" alt="About page image preview" /></label>
+          <label>Image description<input data-path="about.imageAlt" maxlength="160" /></label>
+          <label class="wide-field">Quote<textarea data-path="about.quote" rows="2" maxlength="300"></textarea></label>
+          <label>Quote attribution<input data-path="about.quoteBy" maxlength="100" /></label>
+          <label>Call-to-action heading<input data-path="about.ctaTitle" maxlength="100" /></label>
+        </div>
+      </section>
+
+      <section class="admin-panel" aria-labelledby="journal-content-title">
+        <div class="admin-section-heading"><div><p class="section-kicker">12 / Journal</p><h2 id="journal-content-title">Journal page and stories</h2></div><button class="add-item-button" type="button" data-add="journal.articles">Add story</button></div>
+        <div class="form-grid">
+          <label class="check-field"><input data-path="journal.noticeEnabled" type="checkbox" /> Show Coming Soon notice</label>
+          <label class="wide-field">Coming Soon message<textarea data-path="journal.notice" rows="2" maxlength="300"></textarea></label>
+          <label>Eyebrow<input data-path="journal.eyebrow" maxlength="100" /></label>
+          <label>Heading — first line<input data-path="journal.titleFirst" maxlength="80" /></label>
+          <label>Heading — second line<input data-path="journal.titleSecond" maxlength="80" /></label>
+          <label>Section heading<input data-path="journal.heading" maxlength="120" /></label>
+          <label>Section label<input data-path="journal.sectionKicker" maxlength="100" /></label>
+          <label class="wide-field">Introduction<textarea data-path="journal.intro" rows="2" maxlength="300"></textarea></label>
+        </div>
+        <div class="admin-content-list" id="journal-editor"></div>
+      </section>
+
+      <div class="content-save-bar">
+        <button class="save-button" type="submit">Save all website changes</button>
+        <button class="cancel-button" id="export-content" type="button">Download content backup</button>
+        <label class="cancel-button import-button" for="import-content">Import content backup</label>
+        <input id="import-content" type="file" accept="application/json,.json" hidden />
+        <button class="cancel-button" id="reset-content" type="button">Reset content to defaults</button>
+        <span id="content-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <p class="storage-note">This static website saves changes in this browser only. To transfer or back up your edits, download a content backup. Visitors using other devices will not see these changes unless the site is connected to a shared backend.</p>
   </main>
+  <script src="package-data.js"></script>
   <script src="content.js"></script>
   <script src="admin.js"></script>
 </body>

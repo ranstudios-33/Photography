@@ -12,27 +12,27 @@
   </head>
   <body>
     <header class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a class="active" href="packages.html" aria-current="page">Packages</a>
-        <a href="about.html">About</a>
-        <a href="journal.html">Journal</a>
+        <a href="index.html"><span data-content="navigation.home">Home</span></a>
+        <a href="services.html"><span data-content="navigation.services">Services</span></a>
+        <a class="active" href="packages.html" aria-current="page"><span data-content="navigation.packages">Packages</span></a>
+        <a href="about.html"><span data-content="navigation.about">About</span></a>
+        <a href="journal.html"><span data-content="navigation.journal">Journal</span></a>
       </nav>
-      <a class="nav-book" href="booking.html">Book a session <span aria-hidden="true">↗</span></a>
+      <a class="nav-book" href="booking.html"><span data-content="navigation.booking">Book a session</span> <span aria-hidden="true">↗</span></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
     <main>
       <section class="page-banner" aria-labelledby="page-title">
-        <p class="eyebrow"><span></span> Thoughtful options for every story</p>
-        <h1 id="page-title">Our <em>Packages.</em></h1>
-        <p>Explore the details, find the right fit, and make the experience your own.</p>
+        <p class="eyebrow"><span></span> <span data-content="packagePage.eyebrow">Thoughtful options for every story</span></p>
+        <h1 id="page-title"><span data-content="packagePage.titleFirst">Our</span> <em data-content="packagePage.titleSecond">Packages.</em></h1>
+        <p data-content="packagePage.description">Explore the details, find the right fit, and make the experience your own.</p>
       </section>
       <section class="services package-catalogue" id="packages" aria-labelledby="packages-heading">
         <div class="section-heading package-heading">
-          <div><p class="section-kicker">01 — Photography packages</p><h2 id="packages-heading">Made for your moment</h2></div>
+          <div><p class="section-kicker">01 — Photography packages</p><h2 id="packages-heading" data-content="packagePage.sectionTitle">Made for your moment</h2></div>
           <button class="compare-trigger" id="open-compare" type="button">Compare packages <span>↗</span></button>
         </div>
         <div class="package-tabs" role="tablist" aria-label="Package categories">
@@ -43,12 +43,12 @@
       </section>
     </main>
     <footer>
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <p>Photography with feeling.</p>
       <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
-      <a class="admin-link" href="admin.html">Manage site</a>
       <small>© 2026 RAN Studios</small>
     </footer>
+    <script src="package-data.js"></script>
     <script src="content.js"></script>
     <script src="script.js"></script>
   </body>

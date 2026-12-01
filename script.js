@@ -1,5 +1,8 @@
 const storedTheme = localStorage.getItem("ran-studios-theme");
-const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+const configuredTheme = window.RanContent?.read().site.defaultTheme || "system";
+const preferredTheme = configuredTheme === "light" || configuredTheme === "dark"
+  ? configuredTheme
+  : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 const initialTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : preferredTheme;
 document.documentElement.dataset.theme = initialTheme;
 
@@ -71,19 +74,19 @@ const packageCatalogue = document.querySelector("#package-grid");
 
 if (packageCatalogue) {
   const imageSets = [
-    "Assets/Portriat/IMG_0054.jpg",
-    "Assets/Portriat/IMG_0064.jpg",
-    "Assets/Portriat/IMG_0071.jpg",
-    "Assets/Portriat/IMG_0075.jpg"
+    "IMG_0054.jpg",
+    "IMG_0064.jpg",
+    "IMG_0071.jpg",
+    "IMG_0075.jpg"
   ];
   const weddingImages = [
-    "Assets/Thumbnail/IMG_0432.jpg",
-    "Assets/Thumbnail/IMG_7205.jpg",
-    "Assets/Thumbnail/IMG_0854.jpg",
-    "Assets/Thumbnail/D51A9825.jpg"
+    "IMG_0432.jpg",
+    "IMG_7205.jpg",
+    "IMG_0854.jpg",
+    "D51A9825.jpg"
   ];
 
-  const weddingAddons = [
+  const legacyWeddingAddons = [
     ["Additional hour", 400],
     ["Additional premium retouched photo", 50],
     ["10 additional edited photos", 150],
@@ -97,7 +100,7 @@ if (packageCatalogue) {
     ["Drone photography", 800],
     ["Second photographer", 1000]
   ];
-  const portraitAddons = [
+  const legacyPortraitAddons = [
     ["Additional outfit", 100],
     ["Additional location", 200],
     ["Additional premium retouched photo", 50],
@@ -105,7 +108,7 @@ if (packageCatalogue) {
     ["16 × 20 framed portrait", 500]
   ];
 
-  const packages = [
+  const legacyPackages = [
     {
       id: "essential", category: "wedding", name: "Essential", level: "Essential", price: 3500,
       image: weddingImages[0], description: "For couples who want their key wedding moments beautifully documented.",
@@ -164,28 +167,35 @@ if (packageCatalogue) {
     }
   ];
 
+  const contentData = window.RanContent.read();
+  const packages = contentData.packages.length ? contentData.packages : legacyPackages;
+  const weddingAddons = contentData.addons.wedding || legacyWeddingAddons;
+  const portraitAddons = contentData.addons.portrait || legacyPortraitAddons;
   const requestedCategory = new URLSearchParams(window.location.search).get("category");
   let activeCategory = requestedCategory === "portrait" ? "portrait" : "wedding";
   let lastFocused = null;
 
   const formatPrice = price => `GH₵ ${price.toLocaleString("en-US")}`;
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
 
   const renderCards = category => {
     activeCategory = category;
     packageCatalogue.replaceChildren();
-    packages.filter(item => item.category === category).forEach(item => {
+    packages.filter(item => item.category === category && item.enabled !== false).forEach(item => {
       const card = document.createElement("article");
       card.className = `package-card${item.popular ? " featured" : ""}`;
       card.innerHTML = `
         ${item.popular ? '<span class="popular-badge">Most popular</span>' : ""}
-        <div class="package-cover skeleton-media"><img src="${item.image}" alt="${item.name} photography package" loading="lazy" /><span class="package-level">${item.level}</span></div>
+        <div class="package-cover skeleton-media"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} photography package" loading="lazy" /><span class="package-level">${escapeHtml(item.level)}</span></div>
         <div class="package-body">
           <p class="package-category">${category === "wedding" ? "Wedding photography" : "Portrait & photoshoot"}</p>
-          <h3>${item.name}</h3>
+          <h3>${escapeHtml(item.name)}</h3>
           <p class="package-price">${formatPrice(item.price)}</p>
-          <p class="package-description">${item.description}</p>
-          <ul class="package-highlights">${item.highlights.map(highlight => `<li>${highlight}</li>`).join("")}</ul>
-          <button class="explore-package" type="button" data-package-id="${item.id}">Explore this package <span aria-hidden="true">→</span></button>
+          <p class="package-description">${escapeHtml(item.description)}</p>
+          <ul class="package-highlights">${(item.highlights || []).map(highlight => `<li>${escapeHtml(highlight)}</li>`).join("")}</ul>
+          <button class="explore-package" type="button" data-package-id="${escapeHtml(item.id)}">Explore this package <span aria-hidden="true">→</span></button>
         </div>`;
       packageCatalogue.append(card);
       watchSkeletonImage(card.querySelector(".package-cover img"));
@@ -203,6 +213,7 @@ if (packageCatalogue) {
     const existing = document.querySelector(".package-modal");
     if (existing) existing.remove();
     const addons = item.category === "wedding" ? weddingAddons : portraitAddons;
+    const categoryLabel = item.category === "wedding" ? "Wedding photography" : "Portrait & photoshoot";
     const modal = document.createElement("div");
     modal.className = "package-modal";
     modal.setAttribute("role", "dialog");
@@ -212,20 +223,20 @@ if (packageCatalogue) {
       <div class="modal-shell">
         <button class="modal-close" type="button" aria-label="Close package details">×</button>
         <div class="modal-layout">
-          <div class="modal-image"><img src="${item.image}" alt="${item.name} photography" /></div>
+          <div class="modal-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)} photography" /></div>
           <div class="modal-details">
-            <p class="package-category">${item.category === "wedding" ? "Wedding photography" : "Portrait & photoshoot"} · ${item.level}</p>
-            <h3>${item.name}</h3>
+            <p class="package-category">${categoryLabel} · ${escapeHtml(item.level)}</p>
+            <h3>${escapeHtml(item.name)}</h3>
             <p class="modal-price">${formatPrice(item.price)}</p>
-            <p class="modal-description">${item.description}</p>
-            <ul class="modal-inclusions">${item.inclusions.map(inclusion => `<li>${inclusion}</li>`).join("")}</ul>
+            <p class="modal-description">${escapeHtml(item.description)}</p>
+            <ul class="modal-inclusions">${(item.inclusions || []).map(inclusion => `<li>${escapeHtml(inclusion)}</li>`).join("")}</ul>
             <div class="extras-box">
               <h4>Personalize with extras</h4>
               <div class="extras-list">${addons.map(([name, cost]) => `
-                <label class="extra-option"><input type="checkbox" value="${cost}" data-extra-name="${name}" />${name}<strong>+ GH₵ ${cost.toLocaleString("en-US")}</strong></label>`).join("")}</div>
+                <label class="extra-option"><input type="checkbox" value="${Number(cost)}" data-extra-name="${escapeHtml(name)}" />${escapeHtml(name)}<strong>+ GH₵ ${Number(cost).toLocaleString("en-US")}</strong></label>`).join("")}</div>
             </div>
             <div class="estimate-row"><span>Booking estimate</span><strong id="package-estimate">${formatPrice(item.price)}</strong></div>
-            <button class="button button-dark modal-book" type="button" data-category="${item.category}" data-package="${item.name}" data-price="${item.price}">Make a booking <span>↗</span></button>
+            <button class="button button-dark modal-book" type="button" data-category="${escapeHtml(item.category)}" data-package="${escapeHtml(item.name)}" data-price="${Number(item.price)}">Make a booking <span>↗</span></button>
           </div>
         </div>
       </div>`;
@@ -269,8 +280,8 @@ if (packageCatalogue) {
       <div class="compare-shell">
         <button class="modal-close" type="button" aria-label="Close comparison">×</button>
         <h3>Compare packages</h3>
-        <div class="compare-picker">${packages.map(item => `
-          <label><input type="checkbox" value="${item.id}" ${item.category === "wedding" && ["essential", "classic-wedding", "signature-wedding"].includes(item.id) ? "checked" : ""} /> ${item.category === "wedding" ? "Wedding" : "Portrait"} · ${item.name}</label>`).join("")}</div>
+        <div class="compare-picker">${packages.filter(item => item.enabled !== false && ["wedding", "portrait"].includes(item.category)).map(item => `
+          <label><input type="checkbox" value="${escapeHtml(item.id)}" ${item.category === "wedding" && ["essential", "classic-wedding", "signature-wedding"].includes(item.id) ? "checked" : ""} /> ${item.category === "wedding" ? "Wedding" : "Portrait"} · ${escapeHtml(item.name)}</label>`).join("")}</div>
         <div class="compare-results"></div>
       </div>`;
     document.body.append(modal);
@@ -287,7 +298,7 @@ if (packageCatalogue) {
       ];
       const results = modal.querySelector(".compare-results");
       results.innerHTML = selected.length
-        ? `<table class="compare-table"><thead><tr><th>Feature</th>${selected.map(item => `<th>${item.category === "wedding" ? "Wedding" : "Portrait"} · ${item.name}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><td>${label}</td>${selected.map(item => `<td>${key === "price" ? formatPrice(item.price) : item[key]}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+        ? `<table class="compare-table"><thead><tr><th>Feature</th>${selected.map(item => `<th>${item.category === "wedding" ? "Wedding" : "Portrait"} · ${escapeHtml(item.name)}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><td>${label}</td>${selected.map(item => `<td>${escapeHtml(key === "price" ? formatPrice(item.price) : item[key])}</td>`).join("")}</tr>`).join("")}</tbody></table>`
         : "<p>Select at least one package to compare.</p>";
     };
     modal.querySelectorAll(".compare-picker input").forEach(input => input.addEventListener("change", () => {
@@ -341,11 +352,12 @@ const selectedDateText = document.querySelector("#selected-date");
 const bookingResult = document.querySelector("#booking-result");
 
 if (bookingForm && serviceSelect && packageSelect && calendarDays) {
+  const currentContent = window.RanContent.read();
+  const bookingCopy = currentContent.bookingPage;
   const packageOptions = {
-    portrait: ["Mini", "Classic", "Signature", "Luxury Editorial"],
-    fashion: ["Fashion Lookbook", "Fashion Campaign"],
-    wedding: ["Essential", "Classic", "Signature", "Luxury"],
-    event: ["Event Highlights", "Event Full coverage"]
+    ...currentContent.bookingOptions,
+    portrait: currentContent.packages.filter(item => item.category === "portrait" && item.enabled !== false).map(item => item.name),
+    wedding: currentContent.packages.filter(item => item.category === "wedding" && item.enabled !== false).map(item => item.name)
   };
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -402,7 +414,7 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
 
   const updatePackages = () => {
     const options = packageOptions[serviceSelect.value] || [];
-    packageSelect.replaceChildren(new Option(options.length ? "Select a package" : "Select a service first", ""));
+    packageSelect.replaceChildren(new Option(options.length ? bookingCopy.packagePlaceholder : bookingCopy.packageServicePlaceholder, ""));
     options.forEach(name => packageSelect.add(new Option(name, name)));
     packageSelect.disabled = options.length === 0;
     const isEvent = serviceSelect.value === "event";
@@ -489,7 +501,7 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
     heading.tabIndex = -1;
     heading.textContent = "Your booking preview";
     const introduction = document.createElement("p");
-    introduction.textContent = "Please check your details. This is a request only; your date is not confirmed until RAN Studios confirms availability.";
+    introduction.textContent = bookingCopy.previewIntro;
     const list = document.createElement("dl");
     list.className = "booking-preview-list";
     details.forEach(([label, value]) => {
@@ -501,15 +513,15 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
     });
     const screenshotNote = document.createElement("p");
     screenshotNote.className = "booking-screenshot-note";
-    screenshotNote.textContent = "Take a screenshot of this preview, then attach it in WhatsApp before sending your request.";
+    screenshotNote.textContent = bookingCopy.screenshotNote;
     const whatsappButton = document.createElement("button");
     whatsappButton.type = "button";
     whatsappButton.className = "button button-dark booking-whatsapp";
     const whatsappNote = document.createElement("p");
     whatsappNote.className = "booking-whatsapp-note";
     whatsappButton.disabled = true;
-    whatsappButton.textContent = "WhatsApp link coming soon";
-    whatsappNote.textContent = "The studio’s WhatsApp contact link will be added here when it’s available.";
+    whatsappButton.textContent = bookingCopy.whatsappDisabled;
+    whatsappNote.textContent = bookingCopy.whatsappNote;
 
     const configuredWhatsAppUrl = bookingForm.dataset.whatsappUrl.trim();
     if (configuredWhatsAppUrl) {
@@ -521,14 +533,14 @@ if (bookingForm && serviceSelect && packageSelect && calendarDays) {
         }
         whatsappUrl.searchParams.set("text", message);
         whatsappButton.disabled = false;
-        whatsappButton.textContent = "Continue to WhatsApp";
-        whatsappNote.textContent = "WhatsApp will open with your booking details. Attach the screenshot before sending.";
+        whatsappButton.textContent = bookingCopy.whatsappButton;
+        whatsappNote.textContent = bookingCopy.whatsappReadyNote;
         whatsappButton.addEventListener("click", () => {
           window.open(whatsappUrl.href, "_blank", "noopener,noreferrer");
         });
       } catch (error) {
         console.error("The configured WhatsApp contact URL is invalid.", error);
-        whatsappNote.textContent = "The WhatsApp contact link is not valid yet. Please contact the studio directly.";
+        whatsappNote.textContent = bookingCopy.whatsappInvalidNote;
       }
     }
 

@@ -28,4 +28,59 @@
 .form-actions { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 #admin-status { color: #557058; font-size: 12px; }
 .storage-note { color: var(--green-light); font-size: 12px; line-height: 1.6; }
+.admin-section-heading { gap: 20px; }
+.admin-section-heading .add-item-button,
+.add-item-button {
+  min-height: 40px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  font: 500 12px "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.wide-field { grid-column: 1 / -1; }
+.admin-subheading { margin: 28px 0 14px; font: 400 22px Georgia, serif; }
+.check-field { display: flex !important; grid-template-columns: auto 1fr !important; align-items: center; gap: 10px !important; }
+.check-field input { width: 18px !important; min-height: 18px !important; margin: 0; accent-color: var(--green-light); }
+.admin-content-list { display: grid; gap: 16px; }
+.editable-item { padding: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.32); }
+.editable-item-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.editable-item-heading h3 { margin: 0; font: 400 21px Georgia, serif; }
+.editable-item .form-grid { margin-top: 6px; }
+.editable-item select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); background: white; color: var(--ink); font: 14px "DM Sans", sans-serif; }
+.remove-item-button { padding: 8px 11px; color: #7d302b; background: transparent; border: 1px solid rgba(125,48,43,.35); font: 12px "DM Sans", sans-serif; cursor: pointer; }
+.inline-image-preview { display: block; width: min(220px, 100%); height: 110px; object-fit: cover; margin-top: 8px; border: 1px solid var(--line); }
+.addon-grid, .booking-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.addon-grid h3 { margin: 4px 0 14px; font: 400 20px Georgia, serif; }
+.addon-grid > div { min-width: 0; }
+.addon-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 8px; align-items: center; }
+.addon-row input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid var(--line); background: white; color: var(--ink); font: 13px "DM Sans", sans-serif; }
+.booking-options-grid { margin-top: 28px; }
+.booking-options-grid label { display: grid; gap: 8px; color: #62635d; font-size: 12px; }
+.booking-options-grid textarea { width: 100%; min-height: 85px; padding: 10px 12px; border: 1px solid var(--line); background: white; color: var(--ink); font: 14px "DM Sans", sans-serif; }
+.content-save-bar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px; margin: 24px 0; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+.content-save-bar .save-button { min-height: 44px; }
+.content-save-bar .cancel-button, .import-button { min-height: 40px; }
+.import-button { display: inline-flex; align-items: center; cursor: pointer; }
+#content-status { flex: 1 1 100%; color: #557058; font-size: 12px; }
+:root[data-theme="dark"] .admin-intro,
+:root[data-theme="dark"] .form-grid label,
+:root[data-theme="dark"] .booking-options-grid label { color: var(--text-muted, #c0c6bd); }
+:root[data-theme="dark"] .form-grid input,
+:root[data-theme="dark"] .form-grid textarea,
+:root[data-theme="dark"] .form-grid select,
+:root[data-theme="dark"] .addon-row input,
+:root[data-theme="dark"] .booking-options-grid textarea,
+:root[data-theme="dark"] .editable-item select { background: #202820; color: #f2f1e9; }
+:root[data-theme="dark"] .editable-item { background: rgba(255,255,255,.025); }
+:root[data-theme="dark"] .content-save-bar { background: #171d18; }
+:root[data-theme="dark"] #content-status,
+:root[data-theme="dark"] #admin-status { color: #b7d1b3; }
 @media (max-width: 650px) { .admin-main { padding: 48px 18px 70px; } .admin-panel { padding: 22px 16px; } .hero-manager { grid-template-columns: 1fr; } .hero-manager img { height: 260px; } .form-grid { grid-template-columns: 1fr; } .project-row { grid-template-columns: 64px 1fr; } .project-row img { width: 64px; height: 78px; } .row-actions { grid-column: 2; } }
+@media (max-width: 650px) {
+  .addon-grid, .booking-options-grid { grid-template-columns: 1fr; }
+  .addon-row { grid-template-columns: minmax(0, 1fr) 82px auto; }
+  .admin-section-heading { align-items: start; flex-direction: column; }
+  .content-save-bar { position: static; }
+}
