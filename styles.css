@@ -350,25 +350,30 @@ blockquote cite { font-size: 11px; text-transform: uppercase; letter-spacing: .1
 :root[data-theme="dark"] .booking-confirmation .booking-screenshot-note,
 :root[data-theme="dark"] .booking-preview-list dd { color: var(--ink); }
 
+.coming-soon-page > :not(.coming-soon-banner) { display: none !important; }
 .page-banner { min-height: 390px; padding: 170px 8.5% 72px; color: white; background: var(--green); }
 .page-banner h1 { margin: 0; font-size: clamp(62px, 8vw, 104px); }
 .page-banner h1 em { color: var(--yellow); }
 .page-banner > p:last-child { max-width: 520px; margin: 22px 0 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.7; }
 .coming-soon-banner {
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  padding: 22px 8.5%;
-  background: var(--yellow-soft);
-  color: var(--ink);
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 38px;
+  padding: 150px 8.5% 80px;
+  background: var(--green);
+  color: white;
 }
-.coming-soon-label { margin: 0 0 5px; color: var(--green-light); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 600; }
-.coming-soon-copy { max-width: 580px; margin: 0; font-size: 13px; line-height: 1.6; }
-.coming-soon-actions { display: flex; flex-wrap: wrap; gap: 22px; }
-.coming-soon-actions a { padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.coming-soon-label { margin: 0 0 22px; color: var(--yellow); text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 600; }
+.coming-soon-title { margin: 0 0 24px; font: 400 clamp(58px, 9vw, 116px)/.98 "Manrope", sans-serif; letter-spacing: -.07em; }
+.coming-soon-title em { color: var(--yellow); font-family: Georgia, serif; }
+.coming-soon-copy { max-width: 600px; margin: 0; color: rgba(255,255,255,.82); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
+.coming-soon-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.coming-soon-actions a { min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; gap: 20px; border: 1px solid rgba(255,255,255,.55); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.coming-soon-actions a:first-child { border-color: var(--yellow); background: var(--yellow); color: var(--green); }
 .coming-soon-actions span { margin-left: 8px; }
-:root[data-theme="dark"] .coming-soon-banner { background: #1d2a22; }
 .home-note, .about-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 420px; padding: 75px 6%; text-align: center; background: var(--yellow-soft); }
 .home-note h2, .about-cta h2 { margin: 10px 0 28px; font-family: Georgia, serif; font-size: clamp(48px, 6vw, 78px); line-height: 1; letter-spacing: -.05em; font-weight: 400; }
 .home-note h2 em { color: var(--green-light); }
@@ -709,7 +714,8 @@ footer small { grid-column: 2; text-align: center; color: rgba(255,255,255,.55);
   .intro-copy p { margin-left: 0; }
   .work, .journal { padding: 80px 6%; }
   .page-banner { min-height: 340px; padding: 150px 6% 60px; }
-  .coming-soon-banner { align-items: start; flex-direction: column; gap: 18px; padding: 22px 6%; }
+  .coming-soon-banner { min-height: 100vh; gap: 32px; padding: 132px 6% 72px; }
+  .coming-soon-title { font-size: clamp(56px, 12vw, 88px); }
   .home-note, .about-cta { min-height: 360px; }
   .journal .section-heading { align-items: start; gap: 22px; }
   .services { padding: 80px 6%; }

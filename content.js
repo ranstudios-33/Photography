@@ -60,7 +60,7 @@
       titleSecond: "Services.",
       description: "Portraits, fashion stories, weddings, and events — photographed with feeling and care.",
       noticeEnabled: true,
-      notice: "We’re still preparing this page. You can browse packages and request a shoot in the meantime.",
+      notice: "We’re putting the finishing touches on this page. In the meantime, explore our packages or book a session.",
       sectionTitle: "Find your kind of story",
       sectionKicker: "01 — What we photograph",
       galleryKicker: "02 — Selected stories",
@@ -121,7 +121,7 @@
     bookingOptions: clone(packageDefaults.bookingOptions),
     about: {
       noticeEnabled: true,
-      notice: "We’re still preparing this page. You can browse packages and request a shoot in the meantime.",
+      notice: "We’re putting the finishing touches on this page. In the meantime, explore our packages or book a session.",
       eyebrow: "The person behind the camera",
       sectionKicker: "01 — Our approach",
       titleFirst: "A thoughtful",
@@ -136,7 +136,7 @@
     },
     journal: {
       noticeEnabled: true,
-      notice: "We’re still preparing this page. You can browse packages and request a shoot in the meantime.",
+      notice: "We’re putting the finishing touches on this page. In the meantime, explore our packages or book a session.",
       eyebrow: "Notes, ideas, and inspiration",
       titleFirst: "Notes from",
       titleSecond: "the field.",
@@ -169,11 +169,19 @@
     data.about.image = migrateImagePath(data.about.image);
     return data;
   };
+  const migrateNoticeCopy = data => {
+    const previousCopy = "We’re still preparing this page. You can browse packages and request a shoot in the meantime.";
+    const updatedCopy = "We’re putting the finishing touches on this page. In the meantime, explore our packages or book a session.";
+    ["servicePage", "about", "journal"].forEach(page => {
+      if (data[page].notice === previousCopy) data[page].notice = updatedCopy;
+    });
+    return data;
+  };
   const read = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
       if (!saved || typeof saved !== "object" || Array.isArray(saved)) return clone(defaults);
-      return migrateImages(mergeKnown(defaults, saved));
+      return migrateNoticeCopy(migrateImages(mergeKnown(defaults, saved)));
     } catch (error) {
       console.error("Saved site content could not be read; showing the defaults.", error);
       return clone(defaults);
@@ -187,6 +195,13 @@
     const notice = document.querySelector(selector);
     if (!notice) return;
     notice.hidden = !enabled;
+    const main = notice.closest("main");
+    if (main) {
+      main.classList.toggle("coming-soon-page", enabled);
+      Array.from(main.children).forEach(section => {
+        if (section !== notice) section.hidden = enabled;
+      });
+    }
     const copy = notice.querySelector(".coming-soon-copy");
     if (copy) copy.textContent = message;
   };
