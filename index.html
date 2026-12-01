@@ -12,15 +12,15 @@
   </head>
   <body>
     <header class="nav-wrap">
-      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand" href="index.html" aria-label="RAN Studios home"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="active" href="index.html" aria-current="page">Home</a>
-        <a href="services.html">Services</a>
-        <a href="packages.html">Packages</a>
-        <a href="about.html">About</a>
-        <a href="journal.html">Journal</a>
+        <a class="active" href="index.html" aria-current="page"><span data-content="navigation.home">Home</span></a>
+        <a href="services.html"><span data-content="navigation.services">Services</span></a>
+        <a href="packages.html"><span data-content="navigation.packages">Packages</span></a>
+        <a href="about.html"><span data-content="navigation.about">About</span></a>
+        <a href="journal.html"><span data-content="navigation.journal">Journal</span></a>
       </nav>
-      <a class="nav-book" href="booking.html">Book a session <span aria-hidden="true">↗</span></a>
+      <a class="nav-book" href="booking.html"><span data-content="navigation.booking">Book a session</span> <span aria-hidden="true">↗</span></a>
       <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
@@ -28,9 +28,9 @@
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-shade"></div>
         <div class="hero-content">
-          <p class="eyebrow"><span></span> Available for select commissions</p>
-          <h1 id="hero-heading">Stories worth<br /><em>remembering.</em></h1>
-          <p class="hero-copy">Editorial portraiture and visual storytelling for people, places, and brands with something meaningful to say.</p>
+          <p class="eyebrow"><span></span> <span data-content="home.eyebrow">Available for select commissions</span></p>
+          <h1 id="hero-heading"><span data-content="home.titleFirst">Stories worth</span><br /><em data-content="home.titleSecond">remembering.</em></h1>
+          <p class="hero-copy" data-content="home.copy">Editorial portraiture and visual storytelling for people, places, and brands with something meaningful to say.</p>
           <div class="hero-actions">
             <a class="button button-light" href="services.html">Explore our services</a>
             <a class="text-link" href="booking.html">Plan a shoot <span>↗</span></a>
@@ -41,18 +41,18 @@
       </section>
       <section class="home-note">
         <p class="section-kicker">RAN Studios / Accra, Ghana</p>
-        <h2>Honest moments.<br /><em>Lasting images.</em></h2>
+        <h2><span data-content="home.noteTitle">Honest moments.</span><br /><em data-content="home.noteSecond">Lasting images.</em></h2>
         <a class="text-link dark" href="services.html">Find your photography <span>↗</span></a>
       </section>
     </main>
 
     <footer>
-      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>RAN <b>Studios</b></span></a>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span class="brand-name"><span class="brand-first">RAN</span> <b class="brand-second">Studios</b></span></a>
       <p>Photography with feeling.</p>
       <div class="footer-links"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">Vimeo</a></div>
-      <a class="admin-link" href="admin.html">Manage site</a>
       <small>© 2026 RAN Studios</small>
     </footer>
+    <script src="package-data.js"></script>
     <script src="content.js"></script>
     <script src="script.js"></script>
   </body>
