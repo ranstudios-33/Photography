@@ -49,16 +49,29 @@ const updateNavigation = () => {
 window.addEventListener("scroll", updateNavigation);
 updateNavigation();
 
+const setMenuOpen = open => {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  navLinks?.classList.toggle("mobile-open", open);
+};
+
 menuButton.addEventListener("click", () => {
   const open = menuButton.getAttribute("aria-expanded") === "true";
-  menuButton.setAttribute("aria-expanded", String(!open));
-  navLinks?.classList.toggle("mobile-open", !open);
+  setMenuOpen(!open);
 });
 navLinks?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    menuButton.setAttribute("aria-expanded", "false");
-    navLinks.classList.remove("mobile-open");
-  });
+  link.addEventListener("click", () => setMenuOpen(false));
+});
+document.addEventListener("click", event => {
+  if (menuButton.getAttribute("aria-expanded") === "true" && !nav.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
 });
 
 document.querySelectorAll(".package-choose").forEach(button => {
